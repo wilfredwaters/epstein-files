@@ -27,7 +27,7 @@ def add_line(name, line):
 
 ok = run(lambda d: None)
 assert ok.returncode == 0, ok.stderr
-assert '62 events' in ok.stdout, ok.stdout
+assert '66 events' in ok.stdout, ok.stdout
 
 bad = run(add_line('flows.csv', 'npa,usaomia>atlantis,record,deal,"nowhere",'))
 assert bad.returncode != 0 and 'bad legs' in bad.stderr, bad.stderr
@@ -44,7 +44,7 @@ assert who.returncode != 0 and 'unknown group' in who.stderr, who.stderr
 dates = run(add_line('events.csv', 'zz,2026-12-31,,files,doj,T,X,A|https://example.org,,,2020-01-02..2020-01-01'))
 assert dates.returncode != 0 and 'bad log dates' in dates.stderr, dates.stderr
 
-# No other passenger reaches the repo: the tables have these columns, and the last holds only four people's letters.
+# No other passenger reaches the repo: the tables have these columns, and the last holds only the letters of those with a step.
 head = (ROOT / 'data' / 'flights.csv').read_text(encoding='utf-8').splitlines()[0]
 assert head == 'date,aircraft,flight,from,to,epstein,with', head
 

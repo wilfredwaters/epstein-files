@@ -268,8 +268,8 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
     <li>The logs are incomplete: they start in 1995, follow mostly two planes, and thin out after 2005. 270 flights have no passenger list.</li>
     <li>13 flights have an airport code that could not be placed, and some begin and end at one airport; they are counted, not drawn. Arcs join airports; they are not flight paths.</li>
     <li><b>August 10, 2024</b>: the campaign's three flights are not in those logs. They come from the position reports of N550GP, kept by adsb.lol (ODbL). Gaps in its reports are joined straight, and heights are enlarged four times. The archive shows where the plane flew; that Trump was aboard comes from the press and his campaign.</li>
-    <li>Passengers were dropped before the data reached this map, except Epstein, Ghislaine Maxwell, Virginia Giuffre, Bill Clinton and Prince Andrew, whose flights court records and major news reports already discuss. Andrés Pastrana is named in one step.</li>
-    <li>The trips told as their own steps were checked against scans of a pilot's handwritten logbook, a trial exhibit in US v. Maxwell. Three flights missing from the transcription were added from it, and one, Luton to Edinburgh in 2006, from a news agency report. They are drawn on those trips and not counted in the 1,490.</li>
+    <li>Passengers were dropped before the data reached this map, except Epstein, Ghislaine Maxwell, Virginia Giuffre, Bill Clinton, Prince Andrew, Donald Trump, Larry Summers and John Glenn, whose flights court records and major news reports already discuss. Andrés Pastrana is named in one step.</li>
+    <li>The trips told as their own steps were checked against scans of a pilot's handwritten logbook, a trial exhibit in US v. Maxwell. Ten flights were added from it, seven of them Donald Trump's of 1993 to 1995, before the transcription starts; one, Luton to Edinburgh in 2006, comes from a news agency report. Larry Summers's flight of December 2005 is past the end of the scans, and rests on the transcription and the Harvard Crimson. They are drawn on those trips and not counted in the 1,490.</li>
   </ul>
   <h3>What is not here</h3>
   <ul>
@@ -359,27 +359,30 @@ Object.keys(P).forEach(function(k){ P[k].key = k; });
 var FLY_HUE = '#b388ff', TRIP_MAX = 30, FLY_S = 8, LEG_S = 1.5, FLY_MAX_S = 20, TOP_PORTS = 6;
 var PORTS = D.logs.airports, LEGS = D.logs.legs, COUNTED = LEGS.filter(function(l){ return !l[5]; }), STORY = Object.keys(P);   // STORY: the story's own places, without airports
 // Who is aboard (the sum in build.py's WITH), and the routes the web is made of.
-var AB = {maxwell:1, giuffre:2, clinton:4, andrew:8}, GOLD = '#ffd166';
+var AB = {maxwell:1, giuffre:2, clinton:4, andrew:8, trump:16, summers:32, glenn:64}, GOLD = '#ffd166';
 var NYC = {TEB:1, JFK:1, HPN:1, ISP:1, EWR:1, LGA:1}, ISLE = {TIST:1, LSJ:1}, RANCH = {SAF:1, ABQ:1, ZORRO:1};
 function aboard(who){ return function(l){ return (l[4] & AB[who]) > 0; }; }
 function ends(l, A, B){ return A[l[1]] && B[l[2]] || A[l[2]] && B[l[1]]; }
 function touches(l, A){ return A[l[1]] || A[l[2]]; }
-var ONLY = {giuffre:aboard('giuffre'), clinton:aboard('clinton'), andrew:aboard('andrew'), commute:function(l){ return l[3] === 1 && ends(l, NYC, {PBI:1}); }};
+var ONLY = {giuffre:aboard('giuffre'), clinton:aboard('clinton'), andrew:aboard('andrew'), trump:aboard('trump'), summers:aboard('summers'), glenn:aboard('glenn'), commute:function(l){ return l[3] === 1 && ends(l, NYC, {PBI:1}); }};
 // The web, taken apart: a line takes the first route it fits; the buttons under the step light one at a time.
 var ROUTES = [['isle', L('The island (St. Thomas)'), '#22d3ee', function(l){ return touches(l, ISLE); }],
   ['ranch', L('The ranch (New Mexico)'), '#ff8a3d', function(l){ return touches(l, RANCH); }],
   ['paris', L('Paris'), '#ff5ad1', function(l){ return touches(l, {LFPB:1}); }],
   ['commute', L('New York – Palm Beach'), GOLD, function(l){ return ends(l, NYC, {PBI:1}); }]];
-var WHO = [['maxwell', L('Maxwell aboard')], ['giuffre', L('Giuffre aboard')], ['clinton', L('Clinton aboard')], ['andrew', L('Prince Andrew aboard')]]
+var WHO = [['maxwell', L('Maxwell aboard')], ['giuffre', L('Giuffre aboard')], ['clinton', L('Clinton aboard')]]
   .map(function(w){ return [w[0], w[1], '#ffffff', aboard(w[0])]; });
+// Few flights each, some from before this span: a button opens their own step.
+var OWN = [['trump', 'eight', L('Trump')], ['andrew', 'prince', L('Prince Andrew')], ['summers', 'summers', L('Larry Summers')], ['glenn', 'glenn', L('John Glenn')]];
 var pick = null;                                   // the button pressed, if any
-var MARK = {asia:'clinton'};                       // trips where one person's flights stand out
+var MARK = {asia:'clinton', morocco:'clinton'};                       // trips where one person's flights stand out
 // Cameras that follow a trip: from this flight on, look here. Paused, the step shows the last one.
 var FOLLOW = {
   prince:[[0, {lon:-70, lat:30, km:5200}], [3, {lon:-2, lat:54, km:1900}], [9, {lon:-42, lat:40, km:9500}]],
   marham:[[0, {lon:-35, lat:45, km:9000}], [1, {lon:1, lat:51, km:1300}], [4, {lon:-40, lat:43, km:9500}], [9, {lon:1, lat:51, km:1300}]],
   london:[[0, {lon:-42, lat:42, km:9000}], [2, {lon:-2, lat:44, km:4200}], [5, {lon:-38, lat:43, km:9500}]],
   clinton:[[0, {lon:-42, lat:34, km:10500}], [1, {lon:10, lat:2, km:10000}]],
+  morocco:[[0, {lon:0, lat:39, km:3600}], [3, {lon:-38, lat:40, km:9500}], [9, {lon:-32, lat:38, km:9500}]],
   asia:[[0, {lon:70, lat:46, km:11000}], [2, {lon:112, lat:17, km:6800}], [8, {lon:65, lat:28, km:11000}], [99, {lon:85, lat:30, km:13500}]],
   beijing:[[0, {lon:40, lat:56, km:8500}], [2, {lon:102, lat:38, km:7500}], [9, {lon:72, lat:48, km:11500}]]};
 Object.keys(FOLLOW).forEach(function(k){ FOLLOW[k].forEach(function(q){ q[1].pitch = -90; }); });
@@ -503,7 +506,7 @@ names.alpha = 0.85;
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 var VIEWS = {world:{lon:-62, lat:30, km:14000, pitch:-90}};  // the end: the globe, the Americas and Europe
 // Steps that need their own view.
-var STEP_VIEW = {virginia:{lon:-55, lat:35, km:10500, pitch:-90}, commute:{lon:-76, lat:33.5, km:3000, pitch:-90}, cuba:{lon:-77, lat:32, km:3600, pitch:-90}, flights:{lon:-52, lat:34, km:9800, pitch:-90}, flying:{lon:-62, lat:32, km:8200, pitch:-90},
+var STEP_VIEW = {virginia:{lon:-55, lat:35, km:10500, pitch:-90}, commute:{lon:-76, lat:33.5, km:3000, pitch:-90}, eight:{lon:-76, lat:33.5, km:3000, pitch:-90}, glenn:{lon:-79.5, lat:39, km:1300, pitch:-90}, summers:{lon:-82, lat:32, km:5600, pitch:-90}, cuba:{lon:-77, lat:32, km:3600, pitch:-90}, flights:{lon:-52, lat:34, km:9800, pitch:-90}, flying:{lon:-62, lat:32, km:8200, pitch:-90},
   after:{lon:-58, lat:34, km:9000, pitch:-90}, pilot:{lon:-48, lat:34, km:10500, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -719,7 +722,10 @@ function chips(e){
     var n = e.legs.filter(r[3]).length;
     return n ? '<button type="button" data-pick="' + r[0] + '" aria-pressed="' + (pick === r[0]) + '"><span class="sw" style="background:' + r[2] + '"></span>' + r[1] + '<span class="n">' + num(n) + '</span></button>' : '';
   }).join('');
-  return '<div class="picks"><p class="lbl">' + L('Light up one thread of the web:') + '</p>' + h + '</div>';
+  var own = OWN.map(function(o){
+    return '<button type="button" data-own="' + o[1] + '">' + o[2] + ' ›<span class="n">' + num(LEGS.filter(aboard(o[0])).length) + '</span></button>';
+  }).join('');
+  return '<div class="picks"><p class="lbl">' + L('Light up one thread of the web:') + '</p>' + h + '<p class="lbl">' + L('Flights with their own step:') + '</p>' + own + '</div>';
 }
 // The commute by day of the week: flights each way.
 var DAYS = [L('Mon'), L('Tue'), L('Wed'), L('Thu'), L('Fri'), L('Sat'), L('Sun')], BAR_PX = 44;
@@ -1597,6 +1603,8 @@ $('restart').onclick = function(){ unpin(); setFollow(true); s = 0; cur = -1; se
 $('back').onclick = function(){ setPlaying(false); go(Math.max(0, cur - 1)); };
 $('next').onclick = function(){ setPlaying(false); go(Math.min(E.length - 1, cur + 1)); };
 $('card').addEventListener('click', function(ev){
+  var own = ev.target.closest('[data-own]');
+  if(own){ setPlaying(false); go(E.findIndex(function(e){ return e.id === own.dataset.own; })); return; }
   var b = ev.target.closest('[data-pick]');
   if(!b || !fly1){ return; }
   pick = pick === b.dataset.pick ? null : b.dataset.pick;

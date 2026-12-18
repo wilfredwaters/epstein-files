@@ -17,8 +17,8 @@ KINDS = {'property', 'report', 'ruling', 'case', 'deal', 'custody', 'victims', '
          'files', 'abroad', 'people', 'travel'}
 PEOPLE = {'convicted', 'fell', 'known', 'decided', 'spoke'}
 PLACE_KINDS = {'property', 'state', 'court', 'jail', 'press', 'airport', 'bank', 'place', 'abroad', 'neighbor'}
-ONLY = {'commute', 'giuffre', 'clinton', 'andrew'}     # a step can keep only these flights of its dates
-WITH = {'M': 1, 'G': 2, 'C': 4, 'A': 8}               # Maxwell, Giuffre, Clinton, Prince Andrew
+ONLY = {'commute', 'giuffre', 'clinton', 'andrew', 'trump', 'summers', 'glenn'}     # a step can keep only these flights of its dates
+WITH = {'M': 1, 'G': 2, 'C': 4, 'A': 8, 'T': 16, 'S': 32, 'J': 64}   # Maxwell, Giuffre, Clinton, Prince Andrew, Trump, Summers, John Glenn
 TIERS = {'record', 'reported', 'unverified'}
 LINES = {'report', 'case', 'deal', 'custody', 'victims', 'oversight', 'money', 'abroad'}
 STEP_DEG = 0.02              # the jet's track: a point about every 2 km

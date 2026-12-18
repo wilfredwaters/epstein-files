@@ -1,4 +1,11 @@
 date,aircraft,flight,from,to,epstein,with,source
+1993-04-23,N908JE,310,TEB,PBI,yes,T,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 18"
+1993-04-26,N908JE,311,PBI,TEB,yes,T,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 18"
+1993-10-11,N908JE,409,PBI,TEB,yes,MT,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 24"
+1993-10-17,N908JE,413,PBI,TEB,yes,MT,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 24"
+1994-05-15,N988JE,516,PBI,DCA,yes,T,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 27"
+1994-05-15,N988JE,517,DCA,TEB,yes,T,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 27"
+1995-08-13,N908JE,741,PBI,TEB,yes,MT,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 37"
 1999-02-09,N908JE,1203,TEB,TIST,yes,AM,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 62"
 1999-02-12,N908JE,1204,TIST,PBI,yes,AM,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 62"
 2002-05-25,N908JE,104,VTBD,WBSB,yes,CM,"Pilot's logbook, Government Exhibit 662-RR, US v. Maxwell, page 93 (passengers: same as above)"

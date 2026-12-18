@@ -4,7 +4,7 @@
 
 flights.json: github.com/valinux/flight-logs-explorer, one row per passenger per flight.
 ourairports.csv: ourairports.com/data (public domain).
-Writes data/flights.csv and data/airports.csv. Epstein is kept as yes, no or blank (blank: no passenger list). Four
+Writes data/flights.csv and data/airports.csv. Epstein is kept as yes, no or blank (blank: no passenger list). The
 others whose flights the story tells are kept as a letter in the last column (WITH). Every other name is dropped
 here and never reaches the repo.
 """
@@ -15,7 +15,8 @@ DATA = Path(__file__).resolve().parents[1] / 'data'
 DATE, TAIL, FROM, TO, FROM_NAME, TO_NAME, FLIGHT, FIRST, LAST, SOURCE = 1, 4, 7, 8, 9, 10, 11, 14, 15, 21
 
 # Those whose flights court records or major news reports already discuss, and who have a step here.
-WITH = {('Ghislaine', 'Maxwell'): 'M', ('Virginia', 'Roberts'): 'G', ('Bill', 'Clinton'): 'C', ('Prince', 'Andrew'): 'A'}
+WITH = {('Ghislaine', 'Maxwell'): 'M', ('Virginia', 'Roberts'): 'G', ('Bill', 'Clinton'): 'C', ('Prince', 'Andrew'): 'A',
+        ('Donald', 'Trump'): 'T', ('Larry', 'Summers'): 'S', ('John', 'Glenn'): 'J'}
 # The same airport under an old, mistyped or local code.
 ALIAS = {'TEb': 'TEB', 'TPQF': 'TQPF', 'KVQQ': 'VQQ', 'PBI-OFF': 'PBI', 'TIST-LSJ': 'LSJ', 'FAJS': 'FAOR', 'WRRR': 'WADD'}
 # Airports the list has under another code, or not at all: name, city, latitude, longitude.
