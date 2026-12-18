@@ -82,6 +82,13 @@ a{color:#8fc1ff}
 #card h2{font:700 19px/1.2 Georgia,'Times New Roman',serif;margin:4px 0 6px}
 #card p{margin:6px 0}
 #card .help,.it .help{border-inline-start:3px solid #4da6ff;padding-inline-start:8px;font-size:13px}
+#card .picks button{display:flex;gap:8px;align-items:center;width:100%;min-height:28px;padding:3px 8px;margin:3px 0;font-size:13px;text-align:start}
+#card .picks button[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,209,102,.16)}
+#card .picks .n{margin-inline-start:auto}
+#card .week{display:flex;gap:6px;align-items:flex-end;margin:2px 0 8px}
+#card .week div{flex:1;text-align:center;font-size:11px}
+#card .week b{display:block;font-weight:600}
+#card .week i{display:block;background:#ffd166;border-radius:3px 3px 0 0;min-height:1px}
 #card .src{font-size:12px;margin:8px 0 0;padding-inline-start:16px}
 #card .k{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:3px;margin-inline-end:6px;color:#111}
 #warned{padding:0 16px 10px;font-size:12px}
@@ -261,7 +268,8 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
     <li>The logs are incomplete: they start in 1995, follow mostly two planes, and thin out after 2005. 270 flights have no passenger list.</li>
     <li>13 flights have an airport code that could not be placed, and some begin and end at one airport; they are counted, not drawn. Arcs join airports; they are not flight paths.</li>
     <li><b>August 10, 2024</b>: the campaign's three flights are not in those logs. They come from the position reports of N550GP, kept by adsb.lol (ODbL). Gaps in its reports are joined straight, and heights are enlarged four times. The archive shows where the plane flew; that Trump was aboard comes from the press and his campaign.</li>
-    <li>Passengers were dropped before the data reached this map. Only whether the pilots listed Epstein is kept.</li>
+    <li>Passengers were dropped before the data reached this map, except Epstein, Ghislaine Maxwell, Virginia Giuffre, Bill Clinton and Prince Andrew, whose flights court records and major news reports already discuss. Andrés Pastrana is named in one step.</li>
+    <li>The trips told as their own steps were checked against scans of a pilot's handwritten logbook, a trial exhibit in US v. Maxwell. Three flights missing from the transcription were added from it, and one, Luton to Edinburgh in 2006, from a news agency report. They are drawn on those trips and not counted in the 1,490.</li>
   </ul>
   <h3>What is not here</h3>
   <ul>
@@ -348,22 +356,51 @@ Object.keys(P).forEach(function(k){ P[k].key = k; });
 //   flights.csv --> the step's flights, in date order --> one arc per pair of airports, wider with every flight
 //
 // A trip (few flights) draws leg by leg behind a plane; a span of years draws as a time-lapse.
-var FLY_HUE = '#b388ff', TRIP_MAX = 30, FLY_S = 8, TOP_PORTS = 6;
-var PORTS = D.logs.airports, LEGS = D.logs.legs, STORY = Object.keys(P);   // STORY: the story's own places, without airports
+var FLY_HUE = '#b388ff', TRIP_MAX = 30, FLY_S = 8, LEG_S = 1.5, FLY_MAX_S = 20, TOP_PORTS = 6;
+var PORTS = D.logs.airports, LEGS = D.logs.legs, COUNTED = LEGS.filter(function(l){ return !l[5]; }), STORY = Object.keys(P);   // STORY: the story's own places, without airports
+// Who is aboard (the sum in build.py's WITH), and the routes the web is made of.
+var AB = {maxwell:1, giuffre:2, clinton:4, andrew:8}, GOLD = '#ffd166';
+var NYC = {TEB:1, JFK:1, HPN:1, ISP:1, EWR:1, LGA:1}, ISLE = {TIST:1, LSJ:1}, RANCH = {SAF:1, ABQ:1, ZORRO:1};
+function aboard(who){ return function(l){ return (l[4] & AB[who]) > 0; }; }
+function ends(l, A, B){ return A[l[1]] && B[l[2]] || A[l[2]] && B[l[1]]; }
+function touches(l, A){ return A[l[1]] || A[l[2]]; }
+var ONLY = {giuffre:aboard('giuffre'), clinton:aboard('clinton'), andrew:aboard('andrew'), commute:function(l){ return l[3] === 1 && ends(l, NYC, {PBI:1}); }};
+// The web, taken apart: a line takes the first route it fits; the buttons under the step light one at a time.
+var ROUTES = [['isle', L('The island (St. Thomas)'), '#22d3ee', function(l){ return touches(l, ISLE); }],
+  ['ranch', L('The ranch (New Mexico)'), '#ff8a3d', function(l){ return touches(l, RANCH); }],
+  ['paris', L('Paris'), '#ff5ad1', function(l){ return touches(l, {LFPB:1}); }],
+  ['commute', L('New York – Palm Beach'), GOLD, function(l){ return ends(l, NYC, {PBI:1}); }]];
+var WHO = [['maxwell', L('Maxwell aboard')], ['giuffre', L('Giuffre aboard')], ['clinton', L('Clinton aboard')], ['andrew', L('Prince Andrew aboard')]]
+  .map(function(w){ return [w[0], w[1], '#ffffff', aboard(w[0])]; });
+var pick = null;                                   // the button pressed, if any
+var MARK = {asia:'clinton'};                       // trips where one person's flights stand out
+// Cameras that follow a trip: from this flight on, look here. Paused, the step shows the last one.
+var FOLLOW = {
+  prince:[[0, {lon:-70, lat:30, km:5200}], [3, {lon:-2, lat:54, km:1900}], [9, {lon:-42, lat:40, km:9500}]],
+  marham:[[0, {lon:-35, lat:45, km:9000}], [1, {lon:1, lat:51, km:1300}], [4, {lon:-40, lat:43, km:9500}], [9, {lon:1, lat:51, km:1300}]],
+  london:[[0, {lon:-42, lat:42, km:9000}], [2, {lon:-2, lat:44, km:4200}], [5, {lon:-38, lat:43, km:9500}]],
+  clinton:[[0, {lon:-42, lat:34, km:10500}], [1, {lon:10, lat:2, km:10000}]],
+  asia:[[0, {lon:70, lat:46, km:11000}], [2, {lon:112, lat:17, km:6800}], [8, {lon:65, lat:28, km:11000}], [99, {lon:85, lat:30, km:13500}]],
+  beijing:[[0, {lon:40, lat:56, km:8500}], [2, {lon:102, lat:38, km:7500}], [9, {lon:72, lat:48, km:11500}]]};
+Object.keys(FOLLOW).forEach(function(k){ FOLLOW[k].forEach(function(q){ q[1].pitch = -90; }); });
+function followView(e, n){ var v = FOLLOW[e.id], at = 0; v.forEach(function(q, i){ if(n >= q[0]){ at = i; } }); return at; }
 E.forEach(function(e){
   if(!e.logs && !e.jet){ return; }
-  e.legs = e.jet ? D.jet : LEGS.filter(function(l){ return l[0] >= e.logs[0] && l[0] <= e.logs[1]; });
+  e.legs = e.jet ? D.jet : LEGS.filter(function(l){ return l[0] >= e.logs[0] && l[0] <= e.logs[1] && (!e.only || ONLY[e.only](l)); });
+  // Flights added from the scans or the press show on trips; the counts over years stay those of the transcription.
+  if(!e.jet && e.legs.length > TRIP_MAX){ e.legs = e.legs.filter(function(l){ return !l[5]; }); }
   e.trip = e.legs.length <= TRIP_MAX;
   var n = {};
   e.legs.forEach(function(l){ n[l[1]] = (n[l[1]] || 0) + 1; if(l[2] !== l[1]){ n[l[2]] = (n[l[2]] || 0) + 1; } });
   // Labels: every stop of a trip; the busiest airports of a longer span, with their flights.
   var top = Object.keys(n).filter(function(c){ return PORTS[c]; }).sort(function(a, b){ return n[b] - n[a]; });
   e.ports = top;
-  e.also = (e.trip ? top : top.slice(0, TOP_PORTS)).map(function(c){
+  e.flyS = e.trip ? Math.max(FLY_S, Math.min(FLY_MAX_S, e.legs.length * LEG_S)) : FLY_S;
+  e.also = (e.also || []).concat((e.trip ? top : top.slice(0, TOP_PORTS)).map(function(c){
     var k = 'air:' + e.id + ':' + c;
     P[k] = {key:k, kind:'airport', name:PORTS[c][0] + (e.trip ? '' : ': ' + L('{n} flights', {n:num(n[c])})), lat:PORTS[c][1], lon:PORTS[c][2], note:''};
     return k;
-  });
+  }));
 });
 var spans = [], total = 0;
 function kmBetween(a, b){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(P[a].lon, P[a].lat), C.Cartographic.fromDegrees(P[b].lon, P[b].lat)).surfaceDistance / 1000; }
@@ -424,7 +461,7 @@ E.forEach(function(e){
   if(e.stages){ d += (e.stages.length - 1) * (GLIDE_S + DRAW_S); }
   if(e.split || e.finish){ d += GLIDE_S + DRAW_S; }
   if(D.flows.some(function(f){ return f.event === e.id && f.tag; })){ d += TAG_HOLD_S; }
-  if(e.legs){ d = Math.max(d, GLIDE_S + FLY_S + HOLD_MIN_S); }
+  if(e.legs){ d = Math.max(d, GLIDE_S + e.flyS + HOLD_MIN_S); }
   d = Math.max(d, GLIDE_S + HOLD_MIN_S);
   if(SPIN[e.id]){ e.spinAt = GLIDE_S + DRAW_S; d = Math.max(d, e.spinAt + GLIDE_S + SPIN_S); }   // lines drawn, then one turn
   spans.push({s:total, d:d}); total += d;
@@ -466,7 +503,7 @@ names.alpha = 0.85;
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 var VIEWS = {world:{lon:-62, lat:30, km:14000, pitch:-90}};  // the end: the globe, the Americas and Europe
 // Steps that need their own view.
-var STEP_VIEW = {clinton:{lon:-18, lat:8, km:15500, pitch:-90}, flights:{lon:-52, lat:34, km:9800, pitch:-90}, flying:{lon:-62, lat:32, km:8200, pitch:-90},
+var STEP_VIEW = {virginia:{lon:-55, lat:35, km:10500, pitch:-90}, commute:{lon:-76, lat:33.5, km:3000, pitch:-90}, cuba:{lon:-77, lat:32, km:3600, pitch:-90}, flights:{lon:-52, lat:34, km:9800, pitch:-90}, flying:{lon:-62, lat:32, km:8200, pitch:-90},
   after:{lon:-58, lat:34, km:9000, pitch:-90}, pilot:{lon:-48, lat:34, km:10500, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -648,35 +685,72 @@ function openLogs(e){
     var a = PORTS[l[1]], b = PORTS[l[2]], k = l[1] < l[2] ? l[1] + '>' + l[2] : l[2] + '>' + l[1];
     if(!a || !b || l[1] === l[2]){ f.order.push(null); return; }   // counted, not drawn: no airport found, or a local flight
     if(!f.by[k]){
-      var A = {lat:a[1], lon:a[2]}, B = {lat:b[1], lon:b[2]}, flip = l[1] > l[2], arc = l[4] ? {pts:track(flip ? l[4].slice().reverse() : l[4])} : flip ? legPts(B, A, 0) : legPts(A, B, 0);
-      f.by[k] = {k:k, pts:arc.pts, n:0, him:0, jet:e.jet};
+      var A = {lat:a[1], lon:a[2]}, B = {lat:b[1], lon:b[2]}, flip = l[1] > l[2], arc = l[6] ? {pts:track(flip ? l[6].slice().reverse() : l[6])} : flip ? legPts(B, A, 0) : legPts(A, B, 0);
+      f.by[k] = {k:k, pts:arc.pts, n:0, him:0, hit:0, jet:e.jet, route:ROUTES.filter(function(r){ return r[3](l); })[0]};
       f.by[k].line = f.lines.add({positions:arc.pts, width:2, show:false, id:{log:f.by[k]}, material:C.Material.fromType('Color', {color:col.withAlpha(e.trip ? 1 : 0.6)})});
     }
-    f.order.push({r:f.by[k], back:l[1] > l[2], him:l[3] === 1});
+    f.order.push({r:f.by[k], back:l[1] > l[2], him:l[3] === 1, l:l});
   });
-  e.ports.forEach(function(c){ f.dots.add({position:C.Cartesian3.fromDegrees(PORTS[c][2], PORTS[c][1], 30), pixelSize:e.trip ? 7 : 4, color:C.Color.WHITE, outlineColor:col, outlineWidth:1.5}); });
+  e.ports.forEach(function(c){ f.dots.add({id:c, position:C.Cartesian3.fromDegrees(PORTS[c][2], PORTS[c][1], 30), pixelSize:e.trip ? 7 : 4, color:C.Color.WHITE, outlineColor:col, outlineWidth:1.5}); });
   scene.primitives.add(f.lines); scene.primitives.add(f.dots);
   fly1 = f;
 }
 function flyWidth(n){ return Math.min(9, 1.5 + Math.log(n) / Math.LN2); }
+// Does this flight light its line? On a trip with one person marked, theirs do; in a web, the button's do.
+function lights(e, l){
+  if(e.trip){ return !!MARK[e.id] && aboard(MARK[e.id])(l); }
+  return !!pick && pickOf(pick)[3](l);
+}
+function pickOf(k){ return ROUTES.concat(WHO).filter(function(r){ return r[0] === k; })[0]; }
+function paint(e, q, hot){
+  var hue = FLY_HUE, a = 1, w = 5;
+  if(e.trip){ if(q.hit || hot){ hue = GOLD; } else if(MARK[e.id]){ a = 0.6; w = 4; } }
+  else if(pick){ if(q.hit){ hue = pickOf(pick)[2]; a = 0.9; w = flyWidth(q.hit); } else { a = 0.08; w = 1; } }
+  else if(q.route){ hue = q.route[2]; a = 0.85; w = flyWidth(q.n); }
+  else { a = 0.22; w = Math.min(2, flyWidth(q.n)); }
+  q.line.width = w;
+  q.line.material.uniforms.color = C.Color.fromCssColorString(hue).withAlpha(a);
+}
+// Under a web of years: its routes and people, with their flights. A button lights one and dims the rest.
+function chips(e){
+  if(!e.legs || e.trip || off.logs){ return ''; }
+  if(e.only === 'commute'){ return weekHtml(e); }
+  var h = ROUTES.concat(WHO).map(function(r){
+    var n = e.legs.filter(r[3]).length;
+    return n ? '<button type="button" data-pick="' + r[0] + '" aria-pressed="' + (pick === r[0]) + '"><span class="sw" style="background:' + r[2] + '"></span>' + r[1] + '<span class="n">' + num(n) + '</span></button>' : '';
+  }).join('');
+  return '<div class="picks"><p class="lbl">' + L('Light up one thread of the web:') + '</p>' + h + '</div>';
+}
+// The commute by day of the week: flights each way.
+var DAYS = [L('Mon'), L('Tue'), L('Wed'), L('Thu'), L('Fri'), L('Sat'), L('Sun')], BAR_PX = 44;
+function weekHtml(e){
+  var down = [0, 0, 0, 0, 0, 0, 0], back = down.slice();
+  e.legs.forEach(function(l){ (l[2] === 'PBI' ? down : back)[(new Date(l[0] + 'T12:00:00Z').getUTCDay() + 6) % 7]++; });
+  var top = Math.max.apply(null, down.concat(back));
+  function strip(title, v){
+    return '<p class="lbl">' + title + '</p><div class="week">' + v.map(function(n, i){ return '<div><b>' + n + '</b><i style="height:' + Math.round(n / top * BAR_PX) + 'px"></i><span>' + DAYS[i] + '</span></div>'; }).join('') + '</div>';
+  }
+  return strip(L('To Palm Beach, flights by day'), down) + strip(L('Back to New York, flights by day'), back);
+}
 // Draw the first x (0 to 1) of the step's flights.
 function drawLogs(x){
   var f = fly1;
   if(!f){ return; }
   var upTo = x * f.order.length, whole = Math.floor(upTo + 1e-6);
-  if(whole < f.at){ f.at = 0; Object.keys(f.by).forEach(function(k){ var q = f.by[k]; q.n = q.him = 0; q.line.show = false; q.line.positions = q.pts; }); }
+  if(whole < f.at){ f.at = 0; Object.keys(f.by).forEach(function(k){ var q = f.by[k]; q.n = q.him = q.hit = 0; q.line.show = false; q.line.positions = q.pts; }); }
   for(; f.at < whole; f.at++){
     var o = f.order[f.at];
     if(!o){ continue; }
     o.r.n++; if(o.him){ o.r.him++; }
+    if(lights(f.e, o.l)){ o.r.hit++; }
     if(f.e.trip && o.r.n === 1){ o.r.line.positions = o.r.pts; }
-    o.r.line.show = true; o.r.line.width = f.e.trip ? 5 : flyWidth(o.r.n);
+    o.r.line.show = true; paint(f.e, o.r);
   }
   var now = f.e.trip && whole < f.order.length ? f.order[whole] : null;
   plane.billboard.show = !!now;
   if(now){
     var pts = now.back ? now.r.pts.slice().reverse() : now.r.pts, i = Math.max(1, Math.round((upTo - whole) * (pts.length - 1)));
-    if(!now.r.n){ now.r.line.positions = pts.slice(0, i + 1); now.r.line.show = true; now.r.line.width = 5; }
+    if(!now.r.n){ now.r.line.positions = pts.slice(0, i + 1); now.r.line.show = true; paint(f.e, now.r, lights(f.e, now.l)); }
     plane.position = pts[i];
     var w1 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[i]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[i - 1]);
     plane.billboard.show = seen(pts[i]);
@@ -1082,7 +1156,7 @@ function placeOver(){
     el = label(k);
     var p = P[k], at = C.Cartesian3.fromDegrees(p.lon, p.lat), ws = seen(at) ? C.SceneTransforms.worldToWindowCoordinates(scene, at) : null;
     if(!ws){ el.style.display = 'none'; return; }
-    var txt = wrap(p.name.replace(/ \(.*/, ''));
+    var txt = wrap(pick && k.indexOf('air:') === 0 ? p.name.split(':')[0] : p.name.replace(/ \(.*/, ''));   // one thread lit: the total would mislead
     var now = k === E[cur].place;
     if(el.dataset.t !== txt || el.now !== now){ el.innerHTML = txt; el.dataset.t = txt; el.classList.toggle('now', now); el.now = now; el.size = null; }
     el.style.display = 'block';
@@ -1182,13 +1256,13 @@ function helpLine(e){
 }
 var cardKey = '';
 function card(){
-  var e = E[cur], k = KIND[e.kind], key = [cur, ended, arrived, off.logs].join();
+  var e = E[cur], k = KIND[e.kind], key = [cur, ended, arrived, off.logs, pick].join();
   if(ended && key === cardKey){ return; }   // a redraw would restart the closing video
   cardKey = key;
   var clips = e.media.map(function(m){ return media(m, arrived); }).join('');
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>'
     + (arrived ? clips : '') + '<p>' + esc(e.text) + '</p>' + helpLine(e)
-    + (arrived ? '' : clips)
+    + chips(e) + (arrived ? '' : clips)
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
     + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
@@ -1205,7 +1279,7 @@ var JAIL_COL = '#ff5c5c';
 function xOfT(t){ return PAD_L + (t - T0) / (T1 - T0) * (cv.clientWidth - PAD_L - PAD_R); }
 function tAt(ev){ var r = cv.getBoundingClientRect(); return T0 + (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R) * (T1 - T0); }
 var perYear = {};
-LEGS.forEach(function(l){ var y = l[0].slice(0, 4); perYear[y] = (perYear[y] || 0) + 1; });
+COUNTED.forEach(function(l){ var y = l[0].slice(0, 4); perYear[y] = (perYear[y] || 0) + 1; });
 var perYearMax = Math.max.apply(null, Object.keys(perYear).map(function(y){ return perYear[y]; }));
 function drawChart(){
   var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -1282,7 +1356,7 @@ function legend(){
   var nLine = {}, nTier = {};
   D.flows.forEach(function(f){ nLine[f.line] = (nLine[f.line] || 0) + 1; nTier[f.tier] = (nTier[f.tier] || 0) + 1; });
   var h = '<label><input type="checkbox" data-layer="toll"' + (off.toll ? '' : ' checked') + '> <span class="mk" style="background:' + WARN + ';border-radius:50%"></span> ' + L('Days since the FBI was told, to the arrest') + '</label>'
-    + '<label><input type="checkbox" data-layer="logs"' + (off.logs ? '' : ' checked') + '> <span class="sw" style="background:' + FLY_HUE + '"></span> ' + L('Logged flights (wider = more flights)') + '<span class="n">' + num(LEGS.length) + '</span></label>'
+    + '<label><input type="checkbox" data-layer="logs"' + (off.logs ? '' : ' checked') + '> <span class="sw" style="background:' + FLY_HUE + '"></span> ' + L('Logged flights (wider = more flights)') + '<span class="n">' + num(COUNTED.length) + '</span></label>'
     + '<label><input type="checkbox" data-layer="flows"' + (off.flows ? '' : ' checked') + '> ' + L('Lines') + '</label><div class="cats">'
     + '<div class="l">' + L('By evidence') + '</div>'
     + Object.keys(TIER).filter(function(t){ return nTier[t]; }).map(function(t){ return '<button type="button" data-cat="tier-' + t + '" aria-pressed="' + !off['tier-' + t] + '"><span class="sw" style="' + swatch(t, '#fff') + '"></span>' + TIER[t][0] + '<span class="n">' + (nTier[t] || 0) + '</span></button>'; }).join('')
@@ -1454,6 +1528,7 @@ function backView(keys, from){
 function viewOfKeys(keys, minKm){ return viewOfPts(keys.map(function(k){ return P[k]; }), minKm); }
 function viewOf(e, near){
   if(near && CLOSE_FIRST[e.id]){ return CLOSE_FIRST[e.id]; }
+  if(FOLLOW[e.id]){ var fv = FOLLOW[e.id]; return (playing && stepU !== Infinity ? fv[0] : fv[fv.length - 1])[1]; }
   if(STEP_VIEW[e.id] && !near){ return STEP_VIEW[e.id]; }
   var pts = near ? pointsOf(e).filter(function(p){ return farKmP(e, p) <= NEAR_KM; }) : pointsOf(e);
   // A lone place: close and tilted, the buildings around it standing.
@@ -1521,13 +1596,27 @@ $('play').onclick = function(){
 $('restart').onclick = function(){ unpin(); setFollow(true); s = 0; cur = -1; setPlaying(true); enter(0, true); };
 $('back').onclick = function(){ setPlaying(false); go(Math.max(0, cur - 1)); };
 $('next').onclick = function(){ setPlaying(false); go(Math.min(E.length - 1, cur + 1)); };
+$('card').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-pick]');
+  if(!b || !fly1){ return; }
+  pick = pick === b.dataset.pick ? null : b.dataset.pick;
+  if(playing){ setPlaying(false); }
+  fly1.at = Infinity; drawLogs(1);                 // draw again from the start, lit the new way
+  card(); tickAt = -1; tick(fly1.order.length);
+  var on = {};
+  Object.keys(fly1.by).forEach(function(k){ if(fly1.by[k].hit){ k.split('>').forEach(function(c){ on[c] = 1; }); } });
+  for(var n = 0; n < fly1.dots.length; n++){ var dot = fly1.dots.get(n); dot.show = !pick || !!on[dot.id]; }
+  var again = $('card').querySelector('[data-pick="' + b.dataset.pick + '"]');
+  if(again){ again.focus(); }
+});
 function refresh(){ stats(); card(); drawChart(); placeList(); }
 // Lines of steps before i are drawn whole; this step's draw as it plays, or whole when paused.
 function setDone(i, drawing){ flows.forEach(function(fl){ fl.done = fl.ev.i < i ? 1 : fl.ev.i > i ? 0 : drawing ? 0 : 1; }); }
 function enter(i, animate){
   var was = cur;
   ended = arrived = false;
-  if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; E[i].spun = false; }
+  if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; E[i].spun = false; E[i].phase = 0; }
+  if(i !== cur){ pick = null; }
   cur = i;
   stepU = animate && playing ? 0 : Infinity;
   if(i !== was || animate){
@@ -1555,7 +1644,8 @@ scene.preRender.addEventListener(function(){
   var u = stepU = s - spans[i].s, e = E[i];
   // The counters tick: the timeline redraws a few times a second.
   if(t - chartAt > 200){ chartAt = t; drawChart(); }
-  if(e.legs){ drawLogs(Math.max(0, Math.min(1, (u - GLIDE_S) / FLY_S))); }
+  if(e.legs){ drawLogs(Math.max(0, Math.min(1, (u - GLIDE_S) / e.flyS)));
+    if(FOLLOW[e.id] && fly1 && u < GLIDE_S + e.flyS){ var ph = followView(e, fly1.at); if(ph !== e.phase){ e.phase = ph; if(follow){ glideTo(FOLLOW[e.id][ph][1]); } } } }
   // This step's lines draw after the camera's turn; a voyage draws slower.
   var dur = e.route ? ROUTE_DRAW_S : DRAW_S;
   var k = Math.max(0, Math.min(1, (u - GLIDE_S) / dur)), back = (e.stages ? e.stages.length : 1) * (GLIDE_S + dur);

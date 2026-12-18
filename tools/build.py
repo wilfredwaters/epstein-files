@@ -17,6 +17,8 @@ KINDS = {'property', 'report', 'ruling', 'case', 'deal', 'custody', 'victims', '
          'files', 'abroad', 'people', 'travel'}
 PEOPLE = {'convicted', 'fell', 'known', 'decided', 'spoke'}
 PLACE_KINDS = {'property', 'state', 'court', 'jail', 'press', 'airport', 'bank', 'place', 'abroad', 'neighbor'}
+ONLY = {'commute', 'giuffre', 'clinton', 'andrew'}     # a step can keep only these flights of its dates
+WITH = {'M': 1, 'G': 2, 'C': 4, 'A': 8}               # Maxwell, Giuffre, Clinton, Prince Andrew
 TIERS = {'record', 'reported', 'unverified'}
 LINES = {'report', 'case', 'deal', 'custody', 'victims', 'oversight', 'money', 'abroad'}
 STEP_DEG = 0.02              # the jet's track: a point about every 2 km
@@ -92,7 +94,12 @@ def events(pl):
         if r['logs'] == 'jet':
             e['jet'] = True
         elif r['logs']:
-            e['logs'] = r['logs'].split('..')
+            span, _, only = r['logs'].partition(' +')
+            e['logs'] = span.split('..')
+            if only:
+                if only not in ONLY:
+                    fail(f'{where}: unknown flight filter {only}')
+                e['only'] = only
             if len(e['logs']) != 2 or not date.fromisoformat(e['logs'][0]) <= date.fromisoformat(e['logs'][1]):
                 fail(f"{where}: bad log dates {r['logs']}")
         out.append(e)
@@ -129,21 +136,24 @@ def people(ev):
 
 
 def logs():
-    # Every logged flight: [date, from, to, Epstein listed (1 yes, 0 no, -1 no passenger list)]. No one else is named.
+    # Every logged flight: [date, from, to, Epstein listed (1 yes, 0 no, -1 no passenger list), the sum of
+    # WITH for those aboard, 1 if added from the scans or the press]. No one else is named.
     ap = {r['code']: [r['city'], float(r['lat']), float(r['lon'])] for r in rows('airports.csv')}
     ap.update({r['code']: [r['city'], float(r['lat']), float(r['lon'])] for r in rows('jet_airports.csv')})
     listed = {'yes': 1, 'no': 0, '': -1}
     legs = []
-    for r in rows('flights.csv'):
+    cols = {'date', 'aircraft', 'flight', 'from', 'to', 'epstein', 'with'}
+    for r in rows('flights.csv') + rows('flights_added.csv'):
         date.fromisoformat(r['date'])
-        if set(r) != {'date', 'aircraft', 'flight', 'from', 'to', 'epstein'} or r['epstein'] not in listed:
+        if set(r) - {'source'} != cols or set(r['with']) - set(WITH) or r['epstein'] not in listed:
             fail(f'flights.csv: unexpected column or value in {r}')
-        legs.append([r['date'], r['from'], r['to'], listed[r['epstein']]])
+        legs.append([r['date'], r['from'], r['to'], listed[r['epstein']], sum(WITH[c] for c in r['with']), int('source' in r)])
+    legs.sort(key=lambda l: l[0])
     return {'airports': ap, 'legs': legs}
 
 
 def jet():
-    # The campaign's day on Epstein's former jet: [date, from, to, -1, [[lat, lon, meters above the airports], ...]].
+    # The campaign's day on Epstein's former jet: [date, from, to, -1, 0, 0, [[lat, lon, meters above the airports], ...]].
     # The plane's own reports, evened out to a point every STEP_DEG so it moves steadily; gaps are joined straight.
     legs = {}
     for r in rows('jet.csv'):
@@ -162,7 +172,7 @@ def jet():
             lat, lon, alt = (u + (v - u) * f for u, v in zip(p[i], p[i + 1]))
             field = p[0][2] + (p[-1][2] - p[0][2]) * k / n
             track.append([round(lat, 4), round(lon, 4), max(0, round(alt - field))])
-        out.append([day, a, b, -1, track])
+        out.append([day, a, b, -1, 0, 0, track])
     return out
 
 
@@ -192,7 +202,7 @@ def main():
     body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'people': who, 'logs': lg, 'jet': jt, 'buildings': fp},
                       ensure_ascii=False, separators=(',', ':'))
     (ROOT / 'data.js').write_text('// Built by tools/build.py from data/. Do not edit.\nwindow.DATA = ' + body + ';\n', encoding='utf-8')
-    print(f'{len(ev)} events, {len(fl)} flows, {len(lg['legs'])} flights, {len(fp)} footprints, {len(body)//1024} KB')
+    print(f'{len(ev)} events, {len(fl)} flows, {sum(not l[5] for l in lg['legs'])} flights, {len(fp)} footprints, {len(body)//1024} KB')
 
 
 if __name__ == '__main__':

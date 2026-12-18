@@ -16,7 +16,7 @@ var STEPS = [
     act:function(){ APP.step('draft'); }},
   {at:'#map', say:'White lines are custody: in July 2019 Epstein flies in from Paris, is arrested at Teterboro and taken to a federal jail in Manhattan.',
     act:function(){ APP.step('arrest'); }},
-  {at:'#map', say:'Violet lines are logged flights: here ten years of them, 1,198, between his homes and beyond. A wider line means more flights. Point at one for its count.',
+  {at:'#map', say:'These lines are logged flights: ten years of them, 1,198. Colors split the web into its routes: New York to Palm Beach, the island, the ranch, Paris. A wider line means more flights. The buttons beside the story light one route or person. Point at one for its count.',
     act:function(){ APP.step('flights'); }},
   {at:'#tabPeople', say:'People says what is on the record about each person, and their answer. Being named is not evidence of a crime. Click one to open the step and its sources.',
     act:function(){ APP.tab('tabPeople'); }},

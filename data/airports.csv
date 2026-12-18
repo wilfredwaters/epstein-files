@@ -36,9 +36,10 @@ EGAA,Belfast International Airport,Belfast,54.6575,-6.21583
 EGBB,Birmingham Airport,Birmingham,52.4539,-1.74803
 EGGW,London Luton Airport,London Luton,51.8747,-0.36833
 EGHL,Lasham Airfield,Alton,51.18744,-1.03166
+EGPH,Edinburgh Airport,Edinburgh,55.95014,-3.37229
 EGSH,Norwich Airport,Norwich,52.6758,1.28278
 EGSS,London Stansted Airport,London,51.885,0.235
-EGYM,RAF Marham,King's Lynn,52.6484,0.55069
+EGYM,RAF Marham,RAF Marham,52.6484,0.55069
 EIDW,Dublin Airport,Dublin,53.42871,-6.26212
 EINN,Shannon Airport,Shannon,52.702,-8.92482
 EIWF,Waterford Airport,Waterford,52.1872,-7.08696
@@ -132,7 +133,7 @@ PHL,Philadelphia International Airport,Philadelphia,39.8719,-75.2411
 PHX,Phoenix Sky Harbor International Airport,Phoenix,33.4353,-112.0059
 PVD,Rhode Island T. F. Green International Airport,Providence/Warwick,41.72504,-71.42567
 RIC,Richmond International Airport,Richmond,37.5052,-77.3197
-RJTA,JMSDF Atsugi Air Base / Naval Air Facility Atsugi,Ayase / Yamato,35.4546,139.45
+RJTA,JMSDF Atsugi Air Base / Naval Air Facility Atsugi,"Atsugi, Japan",35.4546,139.45
 RSW,Southwest Florida International Airport,Fort Myers,26.53468,-81.75282
 SAF,Santa Fe Municipal Airport,Santa Fe,35.6171,-106.089
 SAN,San Diego International Airport,San Diego,32.7336,-117.19
@@ -163,8 +164,8 @@ VNC,Venice Municipal Airport,Venice,27.07054,-82.44082
 VNY,Van Nuys Airport,Van Nuys,34.2098,-118.49
 VQQ,Cecil Airport,Jacksonville,30.2187,-81.8767
 VTBD,Don Mueang International Airport,Bangkok,13.9126,100.607
-WADD,Denpasar I Gusti Ngurah Rai International Airport,Kuta,-8.74841,115.16712
-WBSB,Brunei International Airport,Bandar Seri Begawan,4.9442,114.928
+WADD,Denpasar I Gusti Ngurah Rai International Airport,Bali,-8.74841,115.16712
+WBSB,Brunei International Airport,Brunei,4.9442,114.928
 WSSS,Singapore Changi Airport,Singapore,1.35019,103.994
 X21,Arthur Dunn Air Park,Titusville,28.62263,-80.83526
 ZBAA,Beijing Capital International Airport,Beijing,40.07735,116.5967
