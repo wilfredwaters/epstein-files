@@ -6,7 +6,7 @@ Reads places.csv, events.csv, flows.csv, people.csv, flights.csv, airports.csv a
 parses and every source has a link; writes data.js. Exits with a message on the first problem, so a bad row
 never reaches the page.
 """
-import csv, json, re, sys
+import csv, json, re, sys, math
 from datetime import date
 from pathlib import Path
 
@@ -16,9 +16,10 @@ DATA = ROOT / 'data'
 KINDS = {'property', 'report', 'ruling', 'case', 'deal', 'custody', 'victims', 'office', 'press', 'probe', 'money',
          'files', 'abroad', 'people', 'travel'}
 PEOPLE = {'convicted', 'fell', 'known', 'decided', 'spoke'}
-PLACE_KINDS = {'property', 'state', 'court', 'jail', 'press', 'airport', 'bank', 'place', 'abroad'}
+PLACE_KINDS = {'property', 'state', 'court', 'jail', 'press', 'airport', 'bank', 'place', 'abroad', 'neighbor'}
 TIERS = {'record', 'reported', 'unverified'}
 LINES = {'report', 'case', 'deal', 'custody', 'victims', 'oversight', 'money', 'abroad'}
+STEP_DEG = 0.02              # the jet's track: a point about every 2 km
 COORD_DP = 5                 # footprint coordinates: about 1 m
 
 
@@ -88,7 +89,9 @@ def events(pl):
         bad = [k for k in e['also'] if k not in pl]
         if bad:
             fail(f'{where}: unknown also places {bad}')
-        if r['logs']:
+        if r['logs'] == 'jet':
+            e['jet'] = True
+        elif r['logs']:
             e['logs'] = r['logs'].split('..')
             if len(e['logs']) != 2 or not date.fromisoformat(e['logs'][0]) <= date.fromisoformat(e['logs'][1]):
                 fail(f"{where}: bad log dates {r['logs']}")
@@ -128,6 +131,7 @@ def people(ev):
 def logs():
     # Every logged flight: [date, from, to, Epstein listed (1 yes, 0 no, -1 no passenger list)]. No one else is named.
     ap = {r['code']: [r['city'], float(r['lat']), float(r['lon'])] for r in rows('airports.csv')}
+    ap.update({r['code']: [r['city'], float(r['lat']), float(r['lon'])] for r in rows('jet_airports.csv')})
     listed = {'yes': 1, 'no': 0, '': -1}
     legs = []
     for r in rows('flights.csv'):
@@ -136,6 +140,30 @@ def logs():
             fail(f'flights.csv: unexpected column or value in {r}')
         legs.append([r['date'], r['from'], r['to'], listed[r['epstein']]])
     return {'airports': ap, 'legs': legs}
+
+
+def jet():
+    # The campaign's day on Epstein's former jet: [date, from, to, -1, [[lat, lon, meters above the airports], ...]].
+    # The plane's own reports, evened out to a point every STEP_DEG so it moves steadily; gaps are joined straight.
+    legs = {}
+    for r in rows('jet.csv'):
+        legs.setdefault((r['leg'], r['date'], r['from'], r['to']), []).append((float(r['lat']), float(r['lon']), int(r['alt_ft']) * 0.3048))
+    out = []
+    for (_, day, a, b), p in sorted(legs.items()):
+        run = [0]
+        for u, v in zip(p, p[1:]):
+            run.append(run[-1] + math.hypot(v[0] - u[0], (v[1] - u[1]) * math.cos(math.radians(u[0]))))
+        n, track, i = round(run[-1] / STEP_DEG), [], 0
+        for k in range(n + 1):
+            at = run[-1] * k / n
+            while i < len(p) - 2 and run[i + 1] < at:
+                i += 1
+            f = (at - run[i]) / ((run[i + 1] - run[i]) or 1)
+            lat, lon, alt = (u + (v - u) * f for u, v in zip(p[i], p[i + 1]))
+            field = p[0][2] + (p[-1][2] - p[0][2]) * k / n
+            track.append([round(lat, 4), round(lon, 4), max(0, round(alt - field))])
+        out.append([day, a, b, -1, track])
+    return out
 
 
 def footprints():
@@ -160,7 +188,8 @@ def main():
     fp = footprints()
     lg = logs()
     who = people(ev)
-    body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'people': who, 'logs': lg, 'buildings': fp},
+    jt = jet()
+    body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'people': who, 'logs': lg, 'jet': jt, 'buildings': fp},
                       ensure_ascii=False, separators=(',', ':'))
     (ROOT / 'data.js').write_text('// Built by tools/build.py from data/. Do not edit.\nwindow.DATA = ' + body + ';\n', encoding='utf-8')
     print(f'{len(ev)} events, {len(fl)} flows, {len(lg['legs'])} flights, {len(fp)} footprints, {len(body)//1024} KB')

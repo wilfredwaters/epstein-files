@@ -5,9 +5,11 @@ complaint in September 1996, the Palm Beach police case of 2005, the federal cas
 indictment, the 2007 non-prosecution agreement made without telling victims, less than 13 months in a county
 jail with work release, the 2019 arrest and death in federal custody, Ghislaine Maxwell's conviction, the
 victims' court fight, and the fight over the Epstein files to December 2026. On a 3D globe and a timeline,
-51 steps, every one with its sources.
+54 steps, every one with its sources.
 
 It also draws every flight in the released flight logs, 1,490 of them from 1995 to 2015, as arcs between airports.
+The Trump campaign's three flights of August 10, 2024 on Epstein's former jet (N550GP) are drawn from the plane's own
+position reports (adsb.lol, ODbL; `tools/jet.py`).
 Passenger names were dropped before the data reached this repo. The People tab names only people whom a court, a
 regulator, an official record or major news reports already discuss in this connection, with their answer. Being
 named, or being on a plane, is not evidence of a crime. Survivors are named only where they went to court or the press under their own names.

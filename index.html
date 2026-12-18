@@ -260,6 +260,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
     <li><b>1,490 flights</b>, November 1995 to December 2015, from a public transcription of the logs released in court and under freedom of information law (<a href="https://github.com/valinux/flight-logs-explorer" target="_blank" rel="noopener">flight-logs-explorer</a>). A second transcription has 1,508. Neither was checked page by page against the scans here, so single flights may be wrong.</li>
     <li>The logs are incomplete: they start in 1995, follow mostly two planes, and thin out after 2005. 270 flights have no passenger list.</li>
     <li>13 flights have an airport code that could not be placed, and some begin and end at one airport; they are counted, not drawn. Arcs join airports; they are not flight paths.</li>
+    <li><b>August 10, 2024</b>: the campaign's three flights are not in those logs. They come from the position reports of N550GP, kept by adsb.lol (ODbL). Gaps in its reports are joined straight, and heights are enlarged four times. The archive shows where the plane flew; that Trump was aboard comes from the press and his campaign.</li>
     <li>Passengers were dropped before the data reached this map. Only whether the pilots listed Epstein is kept.</li>
   </ul>
   <h3>What is not here</h3>
@@ -350,8 +351,8 @@ Object.keys(P).forEach(function(k){ P[k].key = k; });
 var FLY_HUE = '#b388ff', TRIP_MAX = 30, FLY_S = 8, TOP_PORTS = 6;
 var PORTS = D.logs.airports, LEGS = D.logs.legs, STORY = Object.keys(P);   // STORY: the story's own places, without airports
 E.forEach(function(e){
-  if(!e.logs){ return; }
-  e.legs = LEGS.filter(function(l){ return l[0] >= e.logs[0] && l[0] <= e.logs[1]; });
+  if(!e.logs && !e.jet){ return; }
+  e.legs = e.jet ? D.jet : LEGS.filter(function(l){ return l[0] >= e.logs[0] && l[0] <= e.logs[1]; });
   e.trip = e.legs.length <= TRIP_MAX;
   var n = {};
   e.legs.forEach(function(l){ n[l[1]] = (n[l[1]] || 0) + 1; if(l[2] !== l[1]){ n[l[2]] = (n[l[2]] || 0) + 1; } });
@@ -396,6 +397,8 @@ function stageView(e, n){
   return viewOfKeys(Object.keys(ks));
 }
 // The close-up: the ends of the step's short last legs, or ends bunched far from the start.
+// A step that opens close up while playing, then pulls back to all it names.
+var CLOSE_FIRST = {nextdoor:{lon:-73.9664, lat:40.77153, km:0.35, pitch:-50}};
 function finishOf(e){
   var f = D.flows.filter(function(x){ return x.event === e.id && !x.route; });
   if(!f.length || splits(e)){ return null; }
@@ -415,6 +418,7 @@ E.forEach(function(e){
   var d = STEP_S + Math.min(READ_MAX_S, e.text.length / READ_CHARS_S);
   e.split = splits(e);
   e.stages = stagesOf(e);
+  if(CLOSE_FIRST[e.id]){ e.split = true; }
   e.finish = e.stages ? null : finishOf(e);
   e.route = false;
   if(e.stages){ d += (e.stages.length - 1) * (GLIDE_S + DRAW_S); }
@@ -632,6 +636,9 @@ function clearLogs(){
   if(fly1){ scene.primitives.remove(fly1.lines); scene.primitives.remove(fly1.dots); fly1 = null; }
   plane.billboard.show = false;
 }
+// A leg with its own position reports is drawn where the plane flew, climb and descent enlarged to show.
+var TRACK_UP = 4;
+function track(t){ return t.map(function(q){ return C.Cartesian3.fromDegrees(q[1], q[0], 30 + q[2] * TRACK_UP); }); }
 function openLogs(e){
   clearLogs();
   if(!e || !e.legs || off.logs){ return; }
@@ -641,8 +648,8 @@ function openLogs(e){
     var a = PORTS[l[1]], b = PORTS[l[2]], k = l[1] < l[2] ? l[1] + '>' + l[2] : l[2] + '>' + l[1];
     if(!a || !b || l[1] === l[2]){ f.order.push(null); return; }   // counted, not drawn: no airport found, or a local flight
     if(!f.by[k]){
-      var A = {lat:a[1], lon:a[2]}, B = {lat:b[1], lon:b[2]}, flip = l[1] > l[2], arc = flip ? legPts(B, A, 0) : legPts(A, B, 0);
-      f.by[k] = {k:k, pts:arc.pts, n:0, him:0};
+      var A = {lat:a[1], lon:a[2]}, B = {lat:b[1], lon:b[2]}, flip = l[1] > l[2], arc = l[4] ? {pts:track(flip ? l[4].slice().reverse() : l[4])} : flip ? legPts(B, A, 0) : legPts(A, B, 0);
+      f.by[k] = {k:k, pts:arc.pts, n:0, him:0, jet:e.jet};
       f.by[k].line = f.lines.add({positions:arc.pts, width:2, show:false, id:{log:f.by[k]}, material:C.Material.fromType('Color', {color:col.withAlpha(e.trip ? 1 : 0.6)})});
     }
     f.order.push({r:f.by[k], back:l[1] > l[2], him:l[3] === 1});
@@ -688,6 +695,7 @@ function tick(n){
 }
 function logTip(q){
   var ab = q.k.split('>').map(function(c){ return PORTS[c][0] + ' (' + c + ')'; });
+  if(q.jet){ return '<b style="color:' + FLY_HUE + '">' + esc(ab.join(' – ')) + '</b><br>' + L("Trump's charter, August 10, 2024, from the plane's position reports"); }
   return '<b style="color:' + FLY_HUE + '">' + esc(ab.join(' – ')) + '</b><br>' + L('{n} flights drawn, either way', {n:num(q.n)}) + '<br>' + L('Epstein listed on {n}', {n:num(q.him)});
 }
 
@@ -695,23 +703,24 @@ function logTip(q){
 
 var NODE = {property:{px:12, fill:'#b388ff', ring:'#000000'}, state:{px:11, fill:'#ffffff', ring:'#000000'}, court:{px:11, fill:'#00ff6a', ring:'#000000'},
   jail:{px:11, fill:'#ff5c5c', ring:'#000000'}, press:{px:11, fill:'#4da6ff', ring:'#000000'}, airport:{px:11, fill:'#ffffff', ring:'#4da6ff'},
-  bank:{px:11, fill:'#ff7b00', ring:'#000000'}, place:{px:10, fill:'#ffffff', ring:RED}, abroad:{px:11, fill:'#c6ff00', ring:'#000000'}};
+  bank:{px:11, fill:'#ff7b00', ring:'#000000'}, place:{px:10, fill:'#ffffff', ring:RED}, abroad:{px:11, fill:'#c6ff00', ring:'#000000'}, neighbor:{px:12, fill:'#ff5ad1', ring:'#000000'}};
+function named(e){ return (e.also || []).filter(function(k){ return P[k].kind !== 'airport'; }); }   // places a step points out besides its own
 var marked = {};                                   // places with a marker: reached by a line, or a step's own place
 D.flows.forEach(function(f){ f.legs.forEach(function(k){ marked[k] = 1; }); });
-E.forEach(function(e){ marked[e.place] = 1; });
+E.forEach(function(e){ marked[e.place] = 1; named(e).forEach(function(k){ marked[k] = 1; }); });
 Object.keys(marked).forEach(function(k){
   var p = P[k], st = NODE[p.kind];
   if(!st){ return; }
   var at = C.Cartesian3.fromDegrees(p.lon, p.lat, 30);
   var fill = C.Color.fromCssColorString(st.fill), ring = C.Color.fromCssColorString(st.ring);
-  function bright(){ return E[cur].place === k || flows.some(function(fl){ return fl.on() && lit(fl.ev) && fl.done > 0 && fl.f.legs.indexOf(k) >= 0; }); }
+  function bright(){ return E[cur].place === k || named(E[cur]).indexOf(k) >= 0 || flows.some(function(fl){ return fl.on() && lit(fl.ev) && fl.done > 0 && fl.f.legs.indexOf(k) >= 0; }); }
   viewer.entities.add({position:at, point:{pixelSize:st.px, outlineWidth:2.5, disableDepthTestDistance:Infinity,
     color:new C.CallbackProperty(function(){ return bright() ? fill : fill.withAlpha(0.35); }, false),
     outlineColor:new C.CallbackProperty(function(){ return bright() ? ring : ring.withAlpha(0.35); }, false),
-    show:new C.CallbackProperty(function(){ return (reached(k) || E[cur].place === k) && seen(at); }, false)}}).place = k;
+    show:new C.CallbackProperty(function(){ return (reached(k) || E[cur].place === k || named(E[cur]).indexOf(k) >= 0) && seen(at); }, false)}}).place = k;
 });
 // A place is on the map once a line the filters show has reached it, or a step has been there.
-function reached(k){ return k === HOME || flows.some(function(fl){ return fl.on() && fl.done > 0 && fl.f.legs.indexOf(k) >= 0; }) || E.some(function(e){ return e.i <= cur && e.place === k; }); }
+function reached(k){ return k === HOME || flows.some(function(fl){ return fl.on() && fl.done > 0 && fl.f.legs.indexOf(k) >= 0; }) || E.some(function(e){ return e.i <= cur && (e.place === k || named(e).indexOf(k) >= 0); }); }
 
 function incAt(){ return []; }                    // no second layer of places in this story
 var rings = [];                                    // nor rings: the label placer still asks
@@ -1280,7 +1289,7 @@ function legend(){
     + '<div class="l">' + L('By meaning') + '</div>'
     + Object.keys(LINE).map(function(w){ return '<button type="button" data-cat="line-' + w + '" aria-pressed="' + !off['line-' + w] + '"><span class="sw" style="background:' + LINE[w][1] + '"></span>' + LINE[w][0] + '<span class="n">' + (nLine[w] || 0) + '</span></button>'; }).join('')
     + '</div><div class="l" style="margin-top:6px">' + L('Markers') + '</div><div class="cats" style="margin-inline-start:0">'
-    + [['property', "Epstein's homes"], ['state', 'Police, FBI and government'], ['court', 'Courts and prosecutors'], ['jail', 'Jails and prisons'], ['press', 'Press and Congress'], ['airport', 'Airport'], ['bank', 'Bank'], ['place', 'Town (building not placed)'], ['abroad', 'Abroad']]
+    + [['property', "Epstein's homes"], ['neighbor', 'Trump and Lutnick properties nearby'], ['state', 'Police, FBI and government'], ['court', 'Courts and prosecutors'], ['jail', 'Jails and prisons'], ['press', 'Press and Congress'], ['airport', 'Airport'], ['bank', 'Bank'], ['place', 'Town (building not placed)'], ['abroad', 'Abroad']]
       .map(function(m){ return '<div style="font-size:12px">' + mark(NODE[m[0]]) + ' ' + L(m[1]) + '</div>'; }).join('')
     + '</div>'
     + '<label><input type="checkbox" data-layer="buildings"' + (off.buildings ? '' : ' checked') + '> ' + L('Buildings (Overture), close up') + '</label>';
@@ -1298,7 +1307,7 @@ $('key').addEventListener('click', function(ev){
 
 // --- Places, and details ----------------------------------------------------------
 
-function stepsAt(k){ return E.filter(function(e){ return e.i <= cur && (e.place === k || e.flows.some(function(fl){ return fl.on() && fl.f.legs.indexOf(k) >= 0; })); }).reverse(); }
+function stepsAt(k){ return E.filter(function(e){ return e.i <= cur && (e.place === k || named(e).indexOf(k) >= 0 || e.flows.some(function(fl){ return fl.on() && fl.f.legs.indexOf(k) >= 0; })); }).reverse(); }
 function stepHtml(e, on){
   var k = KIND[e.kind];
   return '<div class="it' + (on ? ' on' : '') + '" style="border-color:' + k[1] + '"><b>' + esc(e.title) + '</b> <span class="lbl">' + esc(when(e)) + ' · ' + esc(k[0]) + '</span>'
@@ -1325,7 +1334,7 @@ function placeList(){
   var key = ks.join() + cur + pinned;
   if(key === listKey){ return; }
   listKey = key;
-  var KINDS = [['property', L("Epstein's homes")], ['state', L('Police, FBI and government')], ['court', L('Courts and prosecutors')], ['jail', L('Jails and prisons')],
+  var KINDS = [['property', L("Epstein's homes")], ['neighbor', L('Trump and Lutnick properties nearby')], ['state', L('Police, FBI and government')], ['court', L('Courts and prosecutors')], ['jail', L('Jails and prisons')],
     ['press', L('Press and Congress')], ['airport', L('Airport')], ['bank', L('Bank')], ['place', L('Towns')], ['abroad', L('Abroad')]];
   var h = '';
   KINDS.forEach(function(kd){
@@ -1444,6 +1453,7 @@ function backView(keys, from){
 }
 function viewOfKeys(keys, minKm){ return viewOfPts(keys.map(function(k){ return P[k]; }), minKm); }
 function viewOf(e, near){
+  if(near && CLOSE_FIRST[e.id]){ return CLOSE_FIRST[e.id]; }
   if(STEP_VIEW[e.id] && !near){ return STEP_VIEW[e.id]; }
   var pts = near ? pointsOf(e).filter(function(p){ return farKmP(e, p) <= NEAR_KM; }) : pointsOf(e);
   // A lone place: close and tilted, the buildings around it standing.
