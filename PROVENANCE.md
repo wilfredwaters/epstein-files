@@ -6,7 +6,7 @@ Where every input came from, how the output was made, and how to check it. Writt
 
 | File | What | Made or retrieved | SHA-256 |
 |---|---|---|---|
-| `data/events.csv` | 50 steps, 1990 – December 17, 2026, each with its sources (title and link), media and, for flight steps, a span of log dates. The 2005–2009 steps follow the DOJ Office of Professional Responsibility's executive summary (November 2020). Steps on people were written from search summaries of the linked reports, not all read in full | Dec 18, 2026 | `511610dae403c7f1d33dc4dc76f2acf55629802fd055bf8dfb933d733c9f4ef7` |
+| `data/events.csv` | 50 steps, 1990 – December 17, 2026, each with its sources (title and link), media and, for flight steps, a span of log dates. The 2005–2009 steps follow the DOJ Office of Professional Responsibility's executive summary (November 2020). Steps on people were written from search summaries of the linked reports, not all read in full | Dec 18, 2026 | `f198e56ed223941b7be9d4b66e1438fd9488b034021c640e8038696d5005432d` |
 | `data/flows.csv` | 20 lines: places, evidence tier, meaning, label and tag | Dec 18, 2026 | `4aac9bccd06a1680bd039ea2bf6f485898dffa01c2cf82971d252d29dc031824` |
 | `data/places.csv` | 42 places, geocoded with Nominatim (OpenStreetMap; ids in each note) and, for the county stockade, Overture Maps places (release `2026-11-18.0`). Offices the sources do not locate are placed approximately; the note says so | Dec 18, 2026 | `4daee20ffaccaab95aa682e674849603cf770bf62ba5ad87fd1b2bae49259096` |
 | `data/people.csv` | 15 people: role, what is on the record, their answer, and the step with the sources | Dec 18, 2026 | `a7035dbfa070344cecb5c4bbfa76f489fb56092ff013526eea1c5f9e94d9b58c` |
