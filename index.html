@@ -81,6 +81,7 @@ a{color:#8fc1ff}
 #card .d{font:700 22px/1.1 Georgia,'Times New Roman',serif;color:var(--gold)}
 #card h2{font:700 19px/1.2 Georgia,'Times New Roman',serif;margin:4px 0 6px}
 #card p{margin:6px 0}
+#card .help,.it .help{border-inline-start:3px solid #4da6ff;padding-inline-start:8px;font-size:13px}
 #card .src{font-size:12px;margin:8px 0 0;padding-inline-start:16px}
 #card .k{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:3px;margin-inline-end:6px;color:#111}
 #warned{padding:0 16px 10px;font-size:12px}
@@ -264,7 +265,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <h3>What is not here</h3>
   <ul>
     <li>The contact books, and the passenger lists in the flight logs. Appearing in a document is not evidence of a crime. The map names people only where a court, a regulator, an official record or major news reports already do, and gives their answer.</li>
-    <li>Survivors' names, except Maria Farmer and Courtney Wild, who went to court and the press under their own names.</li>
+    <li>Survivors' names, except Maria Farmer, Virginia Giuffre and Courtney Wild, who went to court and the press under their own names.</li>
     <li>The cause of Epstein's death beyond the official findings: the medical examiner ruled suicide and the Inspector General found no evidence contradicting the FBI's finding of no criminality; some experts dispute it.</li>
     <li>Florida's own review of the state prosecution and the work-release program, announced in August 2019; its outcome is not covered.</li>
     <li>Most of the files: 2.5 million pages were still withheld when this map was made (December 18, 2026).</li>
@@ -924,7 +925,7 @@ head.className = 'head';
 over.appendChild(head);
 // The headline sits above its place, kept on screen; the labels then avoid it.
 // At the end the box holds the story's summary, in bold, over Beirut.
-var ended = true;
+var ended = true, arrived = false;   // arrived: the story has just played to its end
 function summary(){
   return '<small>' + L('The Epstein case, 1996–2026') + '</small>' + L('Told in 1996. Charged federally in 2019. Less than 13 months served in between. 2.5 million pages still withheld.');
 }
@@ -1156,20 +1157,29 @@ function stats(){
   }).join('');
   vals.forEach(function(v, n){ shown[n] = v[1]; });
 }
-// A step's videos (YouTube without cookies, or Vimeo without tracking; they play only when asked) and pictures, each credited.
+// A step's videos (YouTube without cookies, or Vimeo without tracking; they play only when asked, except the closing one when the story has played to its end) and pictures, each credited.
 var YT_EMBED = 'https://www.youtube-nocookie.com/embed/', VIMEO_EMBED = 'https://player.vimeo.com/video/';
-function media(m){
+function media(m, auto){
   if(m.video || m.vimeo){
-    var src = m.video ? YT_EMBED + m.video + '?rel=0' : VIMEO_EMBED + m.vimeo + '?dnt=1';
-    return '<div class="vid"><iframe src="' + src + '" title="' + esc(m.label) + '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vlab">' + esc(m.label) + '</div>';
+    var src = m.video ? YT_EMBED + m.video + '?rel=0' + (auto ? '&autoplay=1&playsinline=1' : '') : VIMEO_EMBED + m.vimeo + '?dnt=1';
+    return '<div class="vid"><iframe src="' + src + '" title="' + esc(m.label) + '" loading="' + (auto ? 'eager' : 'lazy') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vlab">' + esc(m.label) + '</div>';
   }
   return '<a class="pic" href="' + esc(m.link) + '" target="_blank" rel="noopener"><img src="' + esc(m.image) + '" alt="' + esc(m.label) + '" loading="lazy"></a><div class="vlab">' + esc(m.label) + '</div>';
 }
+// A crisis line goes with every step that tells of a suicide.
+var HELP_STEPS = {death:1, brunel:1, giuffre:1};
+function helpLine(e){
+  return HELP_STEPS[e.id] ? '<p class="help">' + L('If you are thinking about suicide: in the US, call or text 988. Elsewhere, find a line at') + ' <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>' : '';
+}
+var cardKey = '';
 function card(){
-  var e = E[cur], k = KIND[e.kind];
+  var e = E[cur], k = KIND[e.kind], key = [cur, ended, arrived, off.logs].join();
+  if(ended && key === cardKey){ return; }   // a redraw would restart the closing video
+  cardKey = key;
+  var clips = e.media.map(function(m){ return media(m, arrived); }).join('');
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>'
-    + '<p>' + esc(e.text) + '</p>'
-    + e.media.map(media).join('')
+    + (arrived ? clips : '') + '<p>' + esc(e.text) + '</p>' + helpLine(e)
+    + (arrived ? '' : clips)
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
     + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
@@ -1292,7 +1302,7 @@ function stepsAt(k){ return E.filter(function(e){ return e.i <= cur && (e.place 
 function stepHtml(e, on){
   var k = KIND[e.kind];
   return '<div class="it' + (on ? ' on' : '') + '" style="border-color:' + k[1] + '"><b>' + esc(e.title) + '</b> <span class="lbl">' + esc(when(e)) + ' · ' + esc(k[0]) + '</span>'
-    + '<p>' + esc(e.text) + '</p><p class="lbl">' + e.sources.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p></div>';
+    + '<p>' + esc(e.text) + '</p>' + helpLine(e) + '<p class="lbl">' + e.sources.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p></div>';
 }
 function placeHtml(k){
   var list = stepsAt(k), p = P[k];
@@ -1506,7 +1516,7 @@ function refresh(){ stats(); card(); drawChart(); placeList(); }
 function setDone(i, drawing){ flows.forEach(function(fl){ fl.done = fl.ev.i < i ? 1 : fl.ev.i > i ? 0 : drawing ? 0 : 1; }); }
 function enter(i, animate){
   var was = cur;
-  ended = false;
+  ended = arrived = false;
   if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; E[i].spun = false; }
   cur = i;
   stepU = animate && playing ? 0 : Infinity;
@@ -1557,7 +1567,7 @@ scene.preRender.addEventListener(function(){
   if(e.split && follow && u >= back && !e.pulled){ e.pulled = true; glideTo(viewOf(e)); }
   if(e.spinAt != null && u >= e.spinAt && !spin && !e.spun && follow){ e.spun = true; startSpin(e); }
   // The end: every line, the globe around Beirut, the summary.
-  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; clearLogs(); if(follow){ glideTo(VIEWS.world); } refresh(); }
+  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = arrived = true; clearLogs(); if(follow){ glideTo(VIEWS.world); } showTab('tabNow'); refresh(); var v = document.querySelector('#card .vid'); if(v){ v.scrollIntoView({block:'nearest'}); } }
 });
 
 // --- Held buttons and keys: one steady loop per frame ------------------------------------
@@ -1681,7 +1691,7 @@ window.APP = {viewer:viewer, tab:showTab, pinPlace:pinPlace, outline:function(){
   rate:function(r){ testRate = r; },
   state:function(){ return {cur:E[cur].id, s:s, playing:playing, ended:ended}; },
   flow:function(id){ var e = byId[id]; setPlaying(false); go(e.i); if(e.flows[0]){ pinFlow(e.flows[0]); } },
-  reset:function(){ setPlaying(false); unpin(); showTab('legendPane'); showTab('tabNow'); go(E.length - 1); ended = true; fly(VIEWS.world, 1); }};
+  reset:function(){ setPlaying(false); unpin(); showTab('legendPane'); showTab('tabNow'); go(E.length - 1); ended = true; arrived = false; fly(VIEWS.world, 1); }};
 })();
 </script>
 </body>
