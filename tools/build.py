@@ -58,12 +58,12 @@ def places():
 
 def media(text, where):
     """Videos and pictures under a step's text, joined by ' ;; ':
-    'video|YouTube id|label' or 'image|url|caption|link'."""
+    'video|YouTube id|label' (the id may end '?start=seconds') or 'image|url|caption|link'."""
     out = []
     for item in filter(None, (x.strip() for x in text.split(';;'))):
         f = [x.strip() for x in item.split('|')]
-        if f[0] == 'video' and len(f) == 3 and re.fullmatch(r'[\w-]{11}', f[1]):
-            out.append({'video': f[1], 'label': f[2]})
+        if f[0] == 'video' and len(f) == 3 and (m := re.fullmatch(r'([\w-]{11})(?:\?start=(\d+))?', f[1])):
+            out.append({'video': m[1], 'label': f[2], **({'start': int(m[2])} if m[2] else {})})
         elif f[0] == 'image' and len(f) == 4 and f[1].startswith('https://') and f[3].startswith('https://'):
             out.append({'image': f[1], 'label': f[2], 'link': f[3]})
         else:
