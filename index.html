@@ -89,6 +89,20 @@ a{color:#8fc1ff}
 #card .week div{flex:1;text-align:center;font-size:11px}
 #card .week b{display:block;font-weight:600}
 #card .week i{display:block;background:#ffd166;border-radius:3px 3px 0 0;min-height:1px}
+#card .picks .pers{align-items:center;line-height:1.25;font-size:12px}
+#card .picks .pers .n{text-align:end;white-space:nowrap}
+.face{flex:none;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#3a3f47;color:#fff;display:inline-block;text-align:center;font-weight:700}
+.who .face{float:left;margin-inline-end:8px}
+.fig{border-inline-start:3px solid var(--gold);padding:4px 0 4px 10px;margin:8px 0}
+.fig .top{display:flex;gap:10px;align-items:center}
+.fig .nm{font-size:16px}
+.fig .nums{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:8px;margin:8px 0}
+.fig .nums b{display:block;font:700 22px/1 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums}
+.fig .nums span{font-size:11px;line-height:1.2;display:block;color:var(--muted)}
+.fig .known,.fig .nums .known b{color:#ff8a80}
+.fig .legs{list-style:none;margin:6px 0;padding:0;font-size:12px}
+.fig .legs li{padding:5px 0;border-top:1px solid var(--line)}
+.fig summary{cursor:pointer;min-height:28px;line-height:28px;font-weight:600}
 #card .src{font-size:12px;margin:8px 0 0;padding-inline-start:16px}
 #card .k{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:3px;margin-inline-end:6px;color:#111}
 #warned{padding:0 16px 10px;font-size:12px}
@@ -122,6 +136,12 @@ a{color:#8fc1ff}
 .toll.days i{background:rgba(255,183,3,.45);border-color:#ffb703}
 .toll b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 14px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 .toll s{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:2px;white-space:nowrap;text-decoration:none;font:700 13px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;unicode-bidi:plaintext}
+/* The name riding a flight. */
+.rider{position:absolute;left:0;top:0;display:none;pointer-events:none;max-width:300px;box-sizing:border-box;background:rgba(10,12,15,.88);border:2px solid #ffd166;border-radius:6px;padding:5px 9px;color:#fff;font:700 16px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+.rider .ppl span{display:flex;align-items:center;gap:7px;margin:1px 0}
+.rider .ppl .face{font-size:12px}
+.rider small{display:block;font:600 12px/1.25 sans-serif;color:#ffe3a1;margin-top:3px}
+.rider small.known{color:#ff8a80}
 .ringlab{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:700 16px/1.15 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#000;padding:2px 7px;border-radius:3px;box-shadow:0 0 0 1.5px #000;unicode-bidi:plaintext}
 .hl{position:absolute;left:0;top:0;pointer-events:none;z-index:2;display:none}
 .hl i{position:absolute;left:-48px;top:-48px;width:96px;height:96px;background-size:cover;animation:hlp 1.1s ease-out infinite}
@@ -268,8 +288,12 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
     <li>The logs are incomplete: they start in 1995, follow mostly two planes, and thin out after 2005. 270 flights have no passenger list.</li>
     <li>13 flights have an airport code that could not be placed, and some begin and end at one airport; they are counted, not drawn. Arcs join airports; they are not flight paths.</li>
     <li><b>August 10, 2024</b>: the campaign's three flights are not in those logs. They come from the position reports of N550GP, kept by adsb.lol (ODbL). Gaps in its reports are joined straight, and heights are enlarged four times. The archive shows where the plane flew; that Trump was aboard comes from the press and his campaign.</li>
-    <li>Passengers were dropped before the data reached this map, except Epstein, Ghislaine Maxwell, Virginia Giuffre, Bill Clinton, Prince Andrew, Donald Trump, Larry Summers and John Glenn, whose flights court records and major news reports already discuss. Andrés Pastrana is named in one step.</li>
-    <li>The trips told as their own steps were checked against scans of a pilot's handwritten logbook, a trial exhibit in US v. Maxwell. Ten flights were added from it, seven of them Donald Trump's of 1993 to 1995, before the transcription starts; one, Luton to Edinburgh in 2006, comes from a news agency report. Larry Summers's flight of December 2005 is past the end of the scans, and rests on the transcription and the Harvard Crimson. They are drawn on those trips and not counted in the 1,490.</li>
+    <li>Passengers were dropped before the data reached this map, except Epstein, Ghislaine Maxwell, Virginia Giuffre and 24 public figures whose flights court records or news reports already discuss. Each has a press source and, where the scans reach, the page of the pilot's log.</li>
+    <li>A name in a log is what the pilot wrote down. It can be misspelled, or belong to a namesake: the log lists a Ralph Ellison in 1998, four years after the novelist died. Where only the name links someone to a flight, the map says so.</li>
+    <li>Hours are the pilot's own, read by eye from the scanned logbook, trial exhibit 662-RR in US v. Maxwell. They are added up only for flights that list Epstein too. They are time on the plane together, nothing more.</li>
+    <li>Days to the law: the FBI was told on September 3, 1996; a detective was investigating by March 30, 2005; the first charge came on July 19, 2006; the guilty plea on June 30, 2008. Only the last two were public at the time, so the count for an earlier flight does not show that anyone aboard knew.</li>
+    <li>26 flights were added to the transcription: 25 from the scans, most from before it starts, and one, Luton to Edinburgh in 2006, from a news agency report. They are drawn in the steps about people and not counted in the 1,490. Four flights of late 2005 are past the end of the scans and rest on the transcription.</li>
+    <li>Portraits are linked from Wikimedia Commons, where a freely licensed one exists. The photograph of Prince Andrew with Virginia Giuffre is under copyright and is shown from Wikipedia.</li>
   </ul>
   <h3>What is not here</h3>
   <ul>
@@ -281,7 +305,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   </ul>
   <h3>Every step and its sources</h3>
   <table id="srcTable"></table>
-  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation. Places: © OpenStreetMap contributors and Overture Maps. Pictures: Wikimedia Commons, credited under each. Built on CesiumJS.</p>
+  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation. Places: © OpenStreetMap contributors and Overture Maps. Pictures: Wikimedia Commons, credited under each, and one from Wikipedia. Built on CesiumJS.</p>
   <p><button id="closeAbout" type="button">Close</button></p>
 </div></div>
 
@@ -356,32 +380,59 @@ Object.keys(P).forEach(function(k){ P[k].key = k; });
 //   flights.csv --> the step's flights, in date order --> one arc per pair of airports, wider with every flight
 //
 // A trip (few flights) draws leg by leg behind a plane; a span of years draws as a time-lapse.
-var FLY_HUE = '#b388ff', TRIP_MAX = 30, FLY_S = 8, LEG_S = 1.5, FLY_MAX_S = 20, TOP_PORTS = 6;
+var FLY_HUE = '#b388ff', TRIP_MAX = 30, FLY_S = 8, LEG_S = 1.5, FLY_MAX_S = 20, TOP_PORTS = 6, ROSTER_S = 3.4;
 var PORTS = D.logs.airports, LEGS = D.logs.legs, COUNTED = LEGS.filter(function(l){ return !l[5]; }), STORY = Object.keys(P);   // STORY: the story's own places, without airports
-// Who is aboard (the sum in build.py's WITH), and the routes the web is made of.
-var AB = {maxwell:1, giuffre:2, clinton:4, andrew:8, trump:16, summers:32, glenn:64}, GOLD = '#ffd166';
+// The public figures aboard (a leg holds their places in D.figures), and the routes the web is made of.
+var FIG = D.figures, FI = {}, GOLD = '#ffd166';
+FIG.forEach(function(f, n){ f.n = n; FI[f.key] = n; });
+var FIELDS = {politics:1, business:1, science:1, stars:1};
 var NYC = {TEB:1, JFK:1, HPN:1, ISP:1, EWR:1, LGA:1}, ISLE = {TIST:1, LSJ:1}, RANCH = {SAF:1, ABQ:1, ZORRO:1};
-function aboard(who){ return function(l){ return (l[4] & AB[who]) > 0; }; }
+// Between these airports he was going home, or to Wexner's Columbus.
+var HOMES = {PBI:1, LFPB:1, CMH:1};
+[NYC, ISLE, RANCH].forEach(function(o){ Object.keys(o).forEach(function(c){ HOMES[c] = 1; }); });
+function aboard(who){ return function(l){ return l[4].indexOf(FI[who]) >= 0; }; }
+function publicIn(l){ return l[4].map(function(n){ return FIG[n]; }).filter(function(f){ return f.field; }); }
+function only(e, l){
+  if(e.only === 'commute'){ return l[3] === 1 && ends(l, NYC, {PBI:1}); }
+  if(FIELDS[e.only]){ return publicIn(l).some(function(f){ return f.field === e.only; }); }
+  return aboard(e.only)(l);
+}
 function ends(l, A, B){ return A[l[1]] && B[l[2]] || A[l[2]] && B[l[1]]; }
 function touches(l, A){ return A[l[1]] || A[l[2]]; }
-var ONLY = {giuffre:aboard('giuffre'), clinton:aboard('clinton'), andrew:aboard('andrew'), trump:aboard('trump'), summers:aboard('summers'), glenn:aboard('glenn'), commute:function(l){ return l[3] === 1 && ends(l, NYC, {PBI:1}); }};
-// The web, taken apart: a line takes the first route it fits; the buttons under the step light one at a time.
+// The web, sorted: commuting between his homes in gray, the rest in color. Flights of one kind on one route share a line.
+var SORTS = {
+  named:[L('A public figure aboard'), GOLD], abroad:[L('Abroad'), '#ff5ad1'], us:[L('Elsewhere in the US'), '#22d3ee'], home:[L('Commuting between his homes'), '#9aa5b1'],
+  beat:[L('On the usual days'), GOLD], off:[L('Other days'), '#9aa5b1']};
+var LANES = {named:0.05, beat:0.05};               // these sit beside the gray line of the same route
+// Bill Clinton's six trips: first day, name, color.
+var TRIPS = [['2002-02-09', L('Miami – New York'), '#ffffff'], ['2002-03-19', L('London and back'), '#4da6ff'], ['2002-05-22', L('Japan to Brunei'), '#ff5ad1'],
+  ['2002-07-13', L('Morocco – New York'), '#00ff6a'], ['2002-09-21', L('Africa'), GOLD], ['2003-11-04', L('Belgium to Beijing'), '#ff8a3d']];
+function tripOf(l){ var at = 0; TRIPS.forEach(function(t, n){ if(l[0] >= t[0]){ at = n; } }); return at; }
+function southOnBeat(l){ var d = new Date(l[0] + 'T12:00:00Z').getUTCDay(); return l[2] === 'PBI' ? d === 4 || d === 5 : d <= 2; }
+function sortOf(e, l){
+  if(e.id === 'clintonall'){ return 't' + tripOf(l); }
+  if(e.only === 'commute'){ return southOnBeat(l) ? 'beat' : 'off'; }
+  if(e.trip || e.only){ return ''; }
+  if(publicIn(l).length){ return 'named'; }
+  if(HOMES[l[1]] && HOMES[l[2]]){ return 'home'; }
+  return PORTS[l[1]] && PORTS[l[1]][3] || PORTS[l[2]] && PORTS[l[2]][3] ? 'abroad' : 'us';
+}
+// The buttons under the step light one route, kind or person at a time.
 var ROUTES = [['isle', L('The island (St. Thomas)'), '#22d3ee', function(l){ return touches(l, ISLE); }],
   ['ranch', L('The ranch (New Mexico)'), '#ff8a3d', function(l){ return touches(l, RANCH); }],
   ['paris', L('Paris'), '#ff5ad1', function(l){ return touches(l, {LFPB:1}); }],
   ['commute', L('New York – Palm Beach'), GOLD, function(l){ return ends(l, NYC, {PBI:1}); }]];
 var WHO = [['maxwell', L('Maxwell aboard')], ['giuffre', L('Giuffre aboard')], ['clinton', L('Clinton aboard')]]
   .map(function(w){ return [w[0], w[1], '#ffffff', aboard(w[0])]; });
-// Few flights each, some from before this span: a button opens their own step.
-var OWN = [['trump', 'eight', L('Trump')], ['andrew', 'prince', L('Prince Andrew')], ['summers', 'summers', L('Larry Summers')], ['glenn', 'glenn', L('John Glenn')]];
 var pick = null;                                   // the button pressed, if any
-var MARK = {asia:'clinton', morocco:'clinton'};                       // trips where one person's flights stand out
+var MARK = {asia:'clinton', morocco:'clinton', marham:'pritzker', cuba:'pastrana'};                       // trips where one person's flights stand out
 // Cameras that follow a trip: from this flight on, look here. Paused, the step shows the last one.
 var FOLLOW = {
   prince:[[0, {lon:-70, lat:30, km:5200}], [3, {lon:-2, lat:54, km:1900}], [9, {lon:-42, lat:40, km:9500}]],
   marham:[[0, {lon:-35, lat:45, km:9000}], [1, {lon:1, lat:51, km:1300}], [4, {lon:-40, lat:43, km:9500}], [9, {lon:1, lat:51, km:1300}]],
   london:[[0, {lon:-42, lat:42, km:9000}], [2, {lon:-2, lat:44, km:4200}], [5, {lon:-38, lat:43, km:9500}]],
   clinton:[[0, {lon:-42, lat:34, km:10500}], [1, {lon:10, lat:2, km:10000}]],
+  clintonall:[[0, {lon:-50, lat:40, km:8200}], [3, {lon:112, lat:17, km:6800}], [8, {lon:-38, lat:40, km:9500}], [11, {lon:10, lat:2, km:10000}], [21, {lon:70, lat:45, km:9500}], [99, {lon:15, lat:38, km:15500}]],
   morocco:[[0, {lon:0, lat:39, km:3600}], [3, {lon:-38, lat:40, km:9500}], [9, {lon:-32, lat:38, km:9500}]],
   asia:[[0, {lon:70, lat:46, km:11000}], [2, {lon:112, lat:17, km:6800}], [8, {lon:65, lat:28, km:11000}], [99, {lon:85, lat:30, km:13500}]],
   beijing:[[0, {lon:40, lat:56, km:8500}], [2, {lon:102, lat:38, km:7500}], [9, {lon:72, lat:48, km:11500}]]};
@@ -389,16 +440,17 @@ Object.keys(FOLLOW).forEach(function(k){ FOLLOW[k].forEach(function(q){ q[1].pit
 function followView(e, n){ var v = FOLLOW[e.id], at = 0; v.forEach(function(q, i){ if(n >= q[0]){ at = i; } }); return at; }
 E.forEach(function(e){
   if(!e.logs && !e.jet){ return; }
-  e.legs = e.jet ? D.jet : LEGS.filter(function(l){ return l[0] >= e.logs[0] && l[0] <= e.logs[1] && (!e.only || ONLY[e.only](l)); });
+  e.legs = e.jet ? D.jet : LEGS.filter(function(l){ return l[0] >= e.logs[0] && l[0] <= e.logs[1] && (!e.only || only(e, l)); });
+  e.roster = FIELDS[e.only] ? FIG.filter(function(f){ return f.field === e.only; }) : null;   // a step of one field: person by person
   // Flights added from the scans or the press show on trips; the counts over years stay those of the transcription.
-  if(!e.jet && e.legs.length > TRIP_MAX){ e.legs = e.legs.filter(function(l){ return !l[5]; }); }
-  e.trip = e.legs.length <= TRIP_MAX;
+  if(!e.jet && !e.roster && e.legs.length > TRIP_MAX){ e.legs = e.legs.filter(function(l){ return !l[5]; }); }
+  e.trip = !e.roster && e.legs.length <= TRIP_MAX;
   var n = {};
   e.legs.forEach(function(l){ n[l[1]] = (n[l[1]] || 0) + 1; if(l[2] !== l[1]){ n[l[2]] = (n[l[2]] || 0) + 1; } });
   // Labels: every stop of a trip; the busiest airports of a longer span, with their flights.
   var top = Object.keys(n).filter(function(c){ return PORTS[c]; }).sort(function(a, b){ return n[b] - n[a]; });
   e.ports = top;
-  e.flyS = e.trip ? Math.max(FLY_S, Math.min(FLY_MAX_S, e.legs.length * LEG_S)) : FLY_S;
+  e.flyS = e.roster ? e.roster.length * ROSTER_S : e.trip ? Math.max(FLY_S, Math.min(FLY_MAX_S, e.legs.length * LEG_S)) : FLY_S;
   e.also = (e.also || []).concat((e.trip ? top : top.slice(0, TOP_PORTS)).map(function(c){
     var k = 'air:' + e.id + ':' + c;
     P[k] = {key:k, kind:'airport', name:PORTS[c][0] + (e.trip ? '' : ': ' + L('{n} flights', {n:num(n[c])})), lat:PORTS[c][1], lon:PORTS[c][2], note:''};
@@ -506,7 +558,7 @@ names.alpha = 0.85;
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 var VIEWS = {world:{lon:-62, lat:30, km:14000, pitch:-90}};  // the end: the globe, the Americas and Europe
 // Steps that need their own view.
-var STEP_VIEW = {virginia:{lon:-55, lat:35, km:10500, pitch:-90}, commute:{lon:-76, lat:33.5, km:3000, pitch:-90}, eight:{lon:-76, lat:33.5, km:3000, pitch:-90}, glenn:{lon:-79.5, lat:39, km:1300, pitch:-90}, summers:{lon:-82, lat:32, km:5600, pitch:-90}, cuba:{lon:-77, lat:32, km:3600, pitch:-90}, flights:{lon:-52, lat:34, km:9800, pitch:-90}, flying:{lon:-62, lat:32, km:8200, pitch:-90},
+var STEP_VIEW = {politics:{lon:-45, lat:34, km:10500, pitch:-90}, business:{lon:-45, lat:25, km:10500, pitch:-90}, science:{lon:-88, lat:37, km:6500, pitch:-90}, stars:{lon:-30, lat:22, km:11500, pitch:-90}, virginia:{lon:-55, lat:35, km:10500, pitch:-90}, commute:{lon:-76, lat:33.5, km:3000, pitch:-90}, eight:{lon:-76, lat:33.5, km:3000, pitch:-90}, glenn:{lon:-79.5, lat:39, km:1300, pitch:-90}, summers:{lon:-82, lat:32, km:5600, pitch:-90}, cuba:{lon:-77, lat:32, km:3600, pitch:-90}, flights:{lon:-52, lat:34, km:9800, pitch:-90}, flying:{lon:-62, lat:32, km:8200, pitch:-90},
   after:{lon:-58, lat:34, km:9000, pitch:-90}, pilot:{lon:-48, lat:34, km:10500, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
@@ -675,6 +727,7 @@ var plane = viewer.entities.add({position:siteAt, billboard:{image:planeImage(),
 function clearLogs(){
   if(fly1){ scene.primitives.remove(fly1.lines); scene.primitives.remove(fly1.dots); fly1 = null; }
   plane.billboard.show = false;
+  riderAt = null;
 }
 // A leg with its own position reports is drawn where the plane flew, climb and descent enlarged to show.
 var TRACK_UP = 4;
@@ -685,13 +738,14 @@ function openLogs(e){
   var f = {e:e, lines:new C.PolylineCollection(), dots:new C.PointPrimitiveCollection(), by:{}, order:[], at:0};
   var col = C.Color.fromCssColorString(FLY_HUE);
   e.legs.forEach(function(l){
-    var a = PORTS[l[1]], b = PORTS[l[2]], k = l[1] < l[2] ? l[1] + '>' + l[2] : l[2] + '>' + l[1];
+    var a = PORTS[l[1]], b = PORTS[l[2]], so = sortOf(e, l), ab = l[1] < l[2] ? [l[1], l[2]] : [l[2], l[1]], k = ab.join('>') + '|' + so;
     if(!a || !b || l[1] === l[2]){ f.order.push(null); return; }   // counted, not drawn: no airport found, or a local flight
     if(!f.by[k]){
-      var A = {lat:a[1], lon:a[2]}, B = {lat:b[1], lon:b[2]}, flip = l[1] > l[2], arc = l[6] ? {pts:track(flip ? l[6].slice().reverse() : l[6])} : flip ? legPts(B, A, 0) : legPts(A, B, 0);
-      f.by[k] = {k:k, pts:arc.pts, n:0, him:0, hit:0, jet:e.jet, route:ROUTES.filter(function(r){ return r[3](l); })[0]};
+      var A = {lat:a[1], lon:a[2]}, B = {lat:b[1], lon:b[2]}, flip = l[1] > l[2], arc = l[6] ? {pts:track(flip ? l[6].slice().reverse() : l[6])} : flip ? legPts(B, A, LANES[so] || 0) : legPts(A, B, LANES[so] || 0);
+      f.by[k] = {k:k, ab:ab, so:so, who:{}, pts:arc.pts, n:0, him:0, hit:0, jet:e.jet, route:ROUTES.filter(function(r){ return r[3](l); })[0]};
       f.by[k].line = f.lines.add({positions:arc.pts, width:2, show:false, id:{log:f.by[k]}, material:C.Material.fromType('Color', {color:col.withAlpha(e.trip ? 1 : 0.6)})});
     }
+    publicIn(l).forEach(function(w){ f.by[k].who[w.n] = (f.by[k].who[w.n] || 0) + 1; });
     f.order.push({r:f.by[k], back:l[1] > l[2], him:l[3] === 1, l:l});
   });
   e.ports.forEach(function(c){ f.dots.add({id:c, position:C.Cartesian3.fromDegrees(PORTS[c][2], PORTS[c][1], 30), pixelSize:e.trip ? 7 : 4, color:C.Color.WHITE, outlineColor:col, outlineWidth:1.5}); });
@@ -699,33 +753,157 @@ function openLogs(e){
   fly1 = f;
 }
 function flyWidth(n){ return Math.min(9, 1.5 + Math.log(n) / Math.LN2); }
-// Does this flight light its line? On a trip with one person marked, theirs do; in a web, the button's do.
+// Does this flight light its line? On a trip with one person marked, theirs do; else the button's do.
 function lights(e, l){
-  if(e.trip){ return !!MARK[e.id] && aboard(MARK[e.id])(l); }
-  return !!pick && pickOf(pick)[3](l);
+  if(pick){ return pickOf(pick)[3](l, e); }
+  return e.trip && !!MARK[e.id] && aboard(MARK[e.id])(l);
 }
-function pickOf(k){ return ROUTES.concat(WHO).filter(function(r){ return r[0] === k; })[0]; }
+function pickOf(k){
+  var f = k.indexOf('fig:') === 0 && FIG[FI[k.slice(4)]];
+  if(f){ return [k, f.name, GOLD, aboard(f.key)]; }
+  if(k.indexOf('so:') === 0){ var so = k.slice(3); return [k, SORTS[so][0], SORTS[so][1], function(l, e){ return sortOf(e, l) === so; }]; }
+  return ROUTES.concat(WHO).filter(function(r){ return r[0] === k; })[0];
+}
 function paint(e, q, hot){
   var hue = FLY_HUE, a = 1, w = 5;
-  if(e.trip){ if(q.hit || hot){ hue = GOLD; } else if(MARK[e.id]){ a = 0.6; w = 4; } }
-  else if(pick){ if(q.hit){ hue = pickOf(pick)[2]; a = 0.9; w = flyWidth(q.hit); } else { a = 0.08; w = 1; } }
-  else if(q.route){ hue = q.route[2]; a = 0.85; w = flyWidth(q.n); }
-  else { a = 0.22; w = Math.min(2, flyWidth(q.n)); }
+  if(pick){ if(q.hit || hot){ hue = pickOf(pick)[2]; a = 0.95; w = e.trip ? 5 : Math.max(3, flyWidth(q.hit)); } else { a = e.trip ? 0.35 : 0.08; w = e.trip ? 3 : 1; } }
+  else if(e.id === 'clintonall'){ hue = TRIPS[+q.so.slice(1)][2]; }
+  else if(e.trip){ if(q.hit || hot){ hue = GOLD; } else if(MARK[e.id]){ a = 0.6; w = 4; } }
+  else if(e.roster){ a = 0.55; w = Math.max(2, flyWidth(q.n) * 0.7); }
+  else if(q.so === 'home' || q.so === 'off'){ hue = SORTS[q.so][1]; a = 0.38; w = Math.min(4, flyWidth(q.n)); }
+  else { hue = SORTS[q.so][1]; a = 0.85; w = Math.max(q.so === 'named' || q.so === 'beat' ? 3 : 1.6, Math.min(6, flyWidth(q.n) * 0.7)); }
   q.line.width = w;
   q.line.material.uniforms.color = C.Color.fromCssColorString(hue).withAlpha(a);
 }
-// Under a web of years: its routes and people, with their flights. A button lights one and dims the rest.
+// Under a step's text: the kinds and routes of a web, or the people aboard. A button lights one and dims the rest.
+function pickBtn(k, hue, name, n){
+  return '<button type="button" data-pick="' + k + '" aria-pressed="' + (pick === k) + '"><span class="sw" style="background:' + hue + '"></span>' + name + '<span class="n">' + num(n) + '</span></button>';
+}
 function chips(e){
-  if(!e.legs || e.trip || off.logs){ return ''; }
+  if(!e.legs || e.jet || off.logs){ return ''; }
   if(e.only === 'commute'){ return weekHtml(e); }
-  var h = ROUTES.concat(WHO).map(function(r){
-    var n = e.legs.filter(r[3]).length;
-    return n ? '<button type="button" data-pick="' + r[0] + '" aria-pressed="' + (pick === r[0]) + '"><span class="sw" style="background:' + r[2] + '"></span>' + r[1] + '<span class="n">' + num(n) + '</span></button>' : '';
-  }).join('');
-  var own = OWN.map(function(o){
-    return '<button type="button" data-own="' + o[1] + '">' + o[2] + ' ›<span class="n">' + num(LEGS.filter(aboard(o[0])).length) + '</span></button>';
-  }).join('');
-  return '<div class="picks"><p class="lbl">' + L('Light up one thread of the web:') + '</p>' + h + '<p class="lbl">' + L('Flights with their own step:') + '</p>' + own + '</div>';
+  if(e.roster || e.trip){ return peopleHtml(e); }
+  function n(test){ return e.legs.filter(test).length; }
+  var h = ['named', 'abroad', 'us', 'home'].map(function(so){ var c = n(function(l){ return sortOf(e, l) === so; }); return c ? pickBtn('so:' + so, SORTS[so][1], SORTS[so][0], c) : ''; }).join('');
+  var more = ROUTES.concat(WHO).map(function(r){ var c = n(r[3]); return c ? pickBtn(r[0], r[2], r[1], c) : ''; }).join('');
+  return '<div class="picks"><p class="lbl">' + L('Light up one kind of flight:') + '</p>' + h + '<p class="lbl">' + L('Or one thread:') + '</p>' + more + '</div>';
+}
+
+// --- The people on the flights ---------------------------------------------------------
+//
+//   a person's logged flights --> count, hours with Epstein aboard --> days to the nearest legal event --> what came after 2008
+
+// What the law had done, and whether the public could know it that day.
+var LAW = [['1996-09-03', L('the FBI was first told'), 0], ['2005-03-30', L('police began to investigate'), 0], ['2006-07-19', L('he was first charged'), 1], ['2008-06-30', L('he pleaded guilty'), 1]];
+var CHARGED = LAW[2][0], PLEA = LAW[3][0];
+function daysApart(a, b){ return Math.round((day(b) - day(a)) / DAY_MS); }
+// The legal event nearest a flight, in days.
+function lawGap(d){
+  var near = LAW.slice().sort(function(a, b){ return Math.abs(daysApart(a[0], d)) - Math.abs(daysApart(b[0], d)); })[0], n = daysApart(near[0], d);
+  return {text:L(n < 0 ? '{n} days before {what}' : '{n} days after {what}', {n:num(Math.abs(n)), what:near[1]}) + (n >= 0 && !near[2] ? L(', not yet public') : ''), known:d >= CHARGED};
+}
+var SHORTF = new Intl.DateTimeFormat('en-US', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+function shortDay(d){ return SHORTF.format(day(d)); }
+function city(c){ return PORTS[c] ? PORTS[c][0] : c; }
+function face(f, px){
+  var ini = f.name.split(' ').map(function(w){ return w[0]; }).join('').slice(0, 2);
+  return f.photo ? '<img class="face" src="' + esc(f.photo) + '" alt="' + esc(f.name) + '" width="' + px + '" height="' + px + '">' : '<span class="face" role="img" aria-label="' + esc(f.name) + '" style="width:' + px + 'px;height:' + px + 'px;line-height:' + px + 'px">' + ini + '</span>';
+}
+var SCAN = 'https://archive.org/details/epstein-flight-logs-released-in-usa-vs-maxwell/page/n{n}/mode/1up';
+// Every flight the records list a person on, in every step.
+FIG.forEach(function(f){
+  f.legs = LEGS.filter(aboard(f.key));
+  f.withHim = f.legs.filter(function(l){ return l[3] === 1; });
+  f.hours = f.withHim.reduce(function(a, l){ return a + (l[9] || 0); }, 0);
+  f.unread = f.withHim.filter(function(l){ return l[9] == null; }).length;
+});
+function flightsText(n){ return n === 1 ? L('1 flight') : L('{n} flights', {n:num(n)}); }
+function hoursText(f){ return f.hours ? f.hours.toFixed(1) : '–'; }
+function flightRow(l){
+  var g = lawGap(l[0]);
+  return '<li' + (g.known ? ' class="known"' : '') + '><b>' + esc(shortDay(l[0])) + '</b> ' + esc(city(l[1]) + ' – ' + city(l[2])) + '<br><span class="lbl">'
+    + (l[9] != null ? L('{h} hours', {h:l[9].toFixed(1)}) + ' · ' : '') + (l[3] === 1 ? '' : L('Epstein not listed') + ' · ') + esc(g.text) + '</span><br>'
+    + (l[8] ? '<a href="' + SCAN.replace('{n}', l[8] - 1) + '" target="_blank" rel="noopener">' + L('Log scan, page {p}', {p:l[8]}) + '</a>' : '<span class="lbl">' + (l[5] ? L('No scan: from the press, linked below') : L('No scan: after the scanned pages end')) + '</span>') + '</li>';
+}
+function figHtml(f, open){
+  var last = f.legs[f.legs.length - 1], gap = daysApart(CHARGED, last[0]);
+  return '<div class="fig"><div class="top">' + face(f, 76) + '<div><b class="nm">' + esc(f.name) + '</b><br>' + esc(f.role) + '</div></div>'
+    + '<div class="nums"><div><b>' + num(f.legs.length) + '</b><span>' + (f.legs.length === 1 ? L('flight listed') : L('flights listed')) + '</span></div><div><b>' + hoursText(f) + '</b><span>' + L('hours in the air with Epstein, per the log') + (f.unread ? L(' ({n} flight without hours)', {n:f.unread}) : '') + '</span></div>'
+    + '<div' + (gap >= 0 ? ' class="known"' : '') + '><b>' + num(Math.abs(gap)) + '</b><span>' + (gap >= 0 ? L('days after he was first charged: last flight') : L('days from the last flight to the first public charge')) + '</span></div></div>'
+    + (f.after ? '<p class="known"><b>' + L('After the 2008 conviction') + (f.afterDate ? L(', up to {n} days', {n:num(daysApart(PLEA, f.afterDate))}) : '') + ':</b> ' + esc(f.after) + ' <a href="' + esc(f.afterSrc[1]) + '" target="_blank" rel="noopener">' + esc(f.afterSrc[0]) + '</a></p>'
+      : '<p class="lbl">' + L('The sources used here report no contact after the 2008 conviction.') + '</p>')
+    + '<p>' + esc(f.note) + '</p>'
+    + '<details' + (open ? ' open' : '') + '><summary>' + L('Proof: each flight, with its log page') + '</summary><ul class="legs">' + f.legs.map(flightRow).join('') + '</ul></details>'
+    + '<p class="lbl">' + L('In the press:') + ' ' + f.sources.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p>'
+    + (f.photo ? '<p class="lbl"><a href="' + esc(f.page) + '" target="_blank" rel="noopener">' + esc(f.credit) + '</a></p>' : '<p class="lbl">' + L('No freely licensed photo found.') + '</p>') + '</div>';
+}
+// The people of a step: one card, or a button each with the chosen one's card under it.
+function peopleOf(e){ return e.roster || FIG.filter(function(f){ return f.field && (FI[e.only] != null ? f.key === e.only : MARK[e.id] ? f.key === MARK[e.id] : e.legs.some(aboard(f.key))); }); }
+function peopleHtml(e){
+  var who = peopleOf(e), trips = '';
+  if(!who.length){ return ''; }
+  if(e.id === 'clintonall'){
+    trips = '<p class="lbl">' + TRIPS.map(function(t, n){ return '<span style="color:' + t[2] + '">━</span> ' + esc(shortDay(t[0])) + ': ' + esc(t[1]) + ', ' + flightsText(e.legs.filter(function(l){ return tripOf(l) === n; }).length); }).join('<br>') + '</p>';
+  }
+  if(who.length === 1){ return trips + figHtml(who[0], false); }
+  return '<div class="picks"><p class="lbl">' + L('All flights listed, and hours in the air with Epstein:') + '</p>' + who.map(function(f){
+    var on = pick === 'fig:' + f.key;
+    return '<button type="button" class="pers" data-pick="fig:' + f.key + '" aria-pressed="' + on + '">' + face(f, 34) + '<span><b>' + esc(f.name) + '</b><br>' + esc(f.role) + '</span><span class="n">' + num(f.legs.length) + '<br>' + hoursText(f) + ' h</span></button>' + (on ? figHtml(f, !playing) : '');
+  }).join('') + '</div>';
+}
+// The name that rides the flight: whoever is aboard, the day, and the nearest legal event.
+var rider = document.createElement('div'), riderAt = null, riderKey = '';
+rider.className = 'rider';
+function ride(figs, d, pos){
+  if(!figs.length || !pos){ riderAt = null; return; }
+  var key = figs.map(function(f){ return f.key; }).join() + d;
+  if(key !== riderKey){
+    riderKey = key;
+    rider.innerHTML = '<div class="ppl">' + figs.map(function(f){ return '<span>' + (f.field ? face(f, figs.length > 1 ? 26 : 40) : '') + '<b>' + esc(f.name) + '</b></span>'; }).join('') + '</div>' + (d ? '<small' + (lawGap(d).known ? ' class="known"' : '') + '>' + esc(shortDay(d)) + ' · ' + esc(lawGap(d).text) + '</small>' : '');
+    rider.size = null;
+  }
+  riderAt = pos;
+}
+function ridersOf(e, l){ var f = publicIn(l); return f.length ? f : e.only === 'giuffre' ? [FIG[FI.giuffre]] : []; }
+// Nothing moving: the name rests over the middle of that person's busiest line.
+function restRider(e){
+  var lit = null, who = pick && pick.indexOf('fig:') === 0 ? [FIG[FI[pick.slice(4)]]] : e.trip && !pick ? (FI[e.only] != null ? [FIG[FI[e.only]]] : peopleOf(e)) : [];
+  if(who.length){ Object.keys(fly1.by).forEach(function(k){
+    var q = fly1.by[k], has = q.who[who[0].n] || (who[0].field ? 0 : q.n), size = has * 1e8 + C.Cartesian3.distance(q.pts[0], q.pts[q.pts.length - 1]);
+    if(has && (!lit || size > lit.size)){ lit = {q:q, size:size}; }
+  }); }
+  ride(who, '', lit && lit.q.pts[Math.floor(lit.q.pts.length / 2)]);
+}
+// A step of one field plays person by person: the camera turns to their flights, and the lines draw with the name at the tip.
+var FIG_MIN_KM = 1500, FIG_MAX_KM = 14500;
+function viewOfFig(f){
+  var on = {};
+  f.legs.forEach(function(l){ [l[1], l[2]].forEach(function(c){ if(PORTS[c]){ on[c] = {lat:PORTS[c][1], lon:PORTS[c][2]}; } }); });
+  var v = viewOfPts(Object.keys(on).map(function(c){ return on[c]; }));
+  v.km = Math.max(FIG_MIN_KM, Math.min(FIG_MAX_KM, v.km));
+  return v;
+}
+function lightUp(k){
+  pick = k;
+  drawLogs(1);
+  card(); tickAt = -1; tick(fly1.order.length);
+  var on = {};
+  Object.keys(fly1.by).forEach(function(b){ if(fly1.by[b].hit){ fly1.by[b].ab.forEach(function(c){ on[c] = 1; }); } });
+  fly1.on = on;
+  for(var n = 0; n < fly1.dots.length; n++){ var dot = fly1.dots.get(n); dot.show = !pick || !!on[dot.id]; }
+  if(follow && pick && pick.indexOf('fig:') === 0){ glideTo(viewOfFig(FIG[FI[pick.slice(4)]])); }
+}
+function playRoster(x){
+  var e = fly1.e, t = x * e.roster.length, n = Math.floor(t);
+  if(x >= 1){ if(pick){ lightUp(null); if(follow){ glideTo(viewOf(e)); } ride([], '', null); } return; }
+  var f = e.roster[n], k = 'fig:' + f.key;
+  if(pick !== k){ lightUp(k); var b = $('card').querySelector('.fig'); if(b){ b.scrollIntoView({block:'nearest'}); } }
+  // Their flights in order, over two thirds of the turn; then the name stays.
+  var mine = f.legs.filter(function(l){ return PORTS[l[1]] && PORTS[l[2]] && l[1] !== l[2]; }), at = Math.min(0.9999, (t - n) * 1.5) * mine.length, i = Math.floor(at), l = mine[i];
+  var q = fly1.by[(l[1] < l[2] ? l[1] + '>' + l[2] : l[2] + '>' + l[1]) + '|'];
+  if(!q){ return; }
+  var pts = l[1] > l[2] ? q.pts.slice().reverse() : q.pts;
+  ride([f], l[0], pts[Math.round((at - i) * (pts.length - 1))]);
 }
 // The commute by day of the week: flights each way.
 var DAYS = [L('Mon'), L('Tue'), L('Wed'), L('Thu'), L('Fri'), L('Sat'), L('Sun')], BAR_PX = 44;
@@ -733,23 +911,23 @@ function weekHtml(e){
   var down = [0, 0, 0, 0, 0, 0, 0], back = down.slice();
   e.legs.forEach(function(l){ (l[2] === 'PBI' ? down : back)[(new Date(l[0] + 'T12:00:00Z').getUTCDay() + 6) % 7]++; });
   var top = Math.max.apply(null, down.concat(back));
-  function strip(title, v){
-    return '<p class="lbl">' + title + '</p><div class="week">' + v.map(function(n, i){ return '<div><b>' + n + '</b><i style="height:' + Math.round(n / top * BAR_PX) + 'px"></i><span>' + DAYS[i] + '</span></div>'; }).join('') + '</div>';
+  function strip(title, v, beat){
+    return '<p class="lbl">' + title + '</p><div class="week">' + v.map(function(n, i){ return '<div><b>' + n + '</b><i style="height:' + Math.round(n / top * BAR_PX) + 'px' + (beat[i] ? '' : ';background:' + SORTS.off[1]) + '"></i><span>' + DAYS[i] + '</span></div>'; }).join('') + '</div>';
   }
-  return strip(L('To Palm Beach, flights by day'), down) + strip(L('Back to New York, flights by day'), back);
+  return strip(L('To Palm Beach, flights by day'), down, {3:1, 4:1}) + strip(L('Back to New York, flights by day'), back, {0:1, 1:1, 6:1});
 }
 // Draw the first x (0 to 1) of the step's flights.
 function drawLogs(x){
   var f = fly1;
   if(!f){ return; }
   var upTo = x * f.order.length, whole = Math.floor(upTo + 1e-6);
-  if(whole < f.at){ f.at = 0; Object.keys(f.by).forEach(function(k){ var q = f.by[k]; q.n = q.him = q.hit = 0; q.line.show = false; q.line.positions = q.pts; }); }
+  if(whole < f.at || x >= 1 && f.lit !== pick){ f.at = 0; f.lit = pick; Object.keys(f.by).forEach(function(k){ var q = f.by[k]; q.n = q.him = q.hit = 0; q.line.show = false; q.line.positions = q.pts; }); }
   for(; f.at < whole; f.at++){
     var o = f.order[f.at];
     if(!o){ continue; }
     o.r.n++; if(o.him){ o.r.him++; }
     if(lights(f.e, o.l)){ o.r.hit++; }
-    if(f.e.trip && o.r.n === 1){ o.r.line.positions = o.r.pts; }
+    if(o.r.n === 1){ o.r.line.positions = o.r.pts; }
     o.r.line.show = true; paint(f.e, o.r);
   }
   var now = f.e.trip && whole < f.order.length ? f.order[whole] : null;
@@ -762,6 +940,8 @@ function drawLogs(x){
     plane.billboard.show = seen(pts[i]);
     if(w0 && w1){ plane.billboard.rotation = Math.atan2(-(w1.y - w0.y), w1.x - w0.x); }
   }
+  if(now){ ride(ridersOf(f.e, now.l), now.l[0], plane.billboard.show ? plane.position.getValue(viewer.clock.currentTime) : null); }
+  else if(!(f.e.roster && playing)){ restRider(f.e); }
   tick(Math.min(whole, f.order.length));
 }
 // The running count under the step's title.
@@ -774,9 +954,10 @@ function tick(n){
   el.textContent = L('{n} of {all} flights · {d}', {n:num(n), all:num(fly1.e.legs.length), d:DAYF.format(day(l[0]))});
 }
 function logTip(q){
-  var ab = q.k.split('>').map(function(c){ return PORTS[c][0] + ' (' + c + ')'; });
+  var ab = q.ab.map(function(c){ return PORTS[c][0] + ' (' + c + ')'; });
   if(q.jet){ return '<b style="color:' + FLY_HUE + '">' + esc(ab.join(' – ')) + '</b><br>' + L("Trump's charter, August 10, 2024, from the plane's position reports"); }
-  return '<b style="color:' + FLY_HUE + '">' + esc(ab.join(' – ')) + '</b><br>' + L('{n} flights drawn, either way', {n:num(q.n)}) + '<br>' + L('Epstein listed on {n}', {n:num(q.him)});
+  return '<b style="color:' + FLY_HUE + '">' + esc(ab.join(' – ')) + '</b><br>' + L('{n} flights drawn, either way', {n:num(q.n)}) + (q.so && SORTS[q.so] ? '<br>' + SORTS[q.so][0] : '') + '<br>' + L('Epstein listed on {n}', {n:num(q.him)})
+    + (Object.keys(q.who).length ? '<br>' + Object.keys(q.who).map(function(n){ return esc(FIG[n].name) + ' ' + q.who[n]; }).join(', ') : '');
 }
 
 // --- Markers -------------------------------------------------------------------------
@@ -846,7 +1027,8 @@ function labelled(){
   var ev = E[focus];
   if(!ev.legs){ on[ev.place] = true; }          // a flight step names its airports instead
   if(ev.legs && off.logs){ return on; }
-  (ev.also || []).forEach(function(k){ on[k] = true; });
+  // One thread lit: only its airports keep their names.
+  (ev.also || []).forEach(function(k){ if(!(pick && fly1 && fly1.on && k.indexOf('air:') === 0 && !fly1.on[k.split(':')[2]])){ on[k] = true; } });
   ev.flows.forEach(function(fl){ if(fl.on() && fl.done > 0){ fl.f.legs.forEach(function(k){ on[k] = true; }); } });
   return on;
 }
@@ -983,6 +1165,7 @@ over.insertBefore(leadCv, over.firstChild);
 // The part of the map not under a docked panel: labels stay inside it.
 function mapBounds(){
   var o = over.getBoundingClientRect(), lft = 0, rgt = over.clientWidth;
+  if(NARROW.matches){ return [lft, rgt]; }         // phones: the panels are under the map, even when scrolled
   var sd = $('side'), rt = $('right');
   function beside(r){ return r.top < o.bottom - 1 && r.bottom > o.top + 1; }
   if(sd && sd.offsetParent){ var b = sd.getBoundingClientRect(); if(beside(b) && b.right > o.left && b.left <= o.left + 1){ lft = Math.max(lft, b.right - o.left); } }
@@ -1023,7 +1206,7 @@ function placeHead(boxes, r){
   var e = fin ? {place:HOME, flows:[]} : E[cur], show = fin || (e && !e.flows.length && hotEvent == null && !(ended && lastStep()));
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
-  if(!w || (NARROW.matches && !fin)){ head.style.display = 'none'; head.dataset.i = ''; return; }
+  if(!w || (NARROW.matches && !fin) || !fin && rider.style.display === 'block'){ head.style.display = 'none'; head.dataset.i = ''; return; }
   var key = fin ? 'end' : String(cur);
   if(head.dataset.i !== key){
     head.dataset.i = key;
@@ -1123,6 +1306,20 @@ function placeRings(boxes){
     boxes.push(spot);
   });
 }
+over.appendChild(rider);
+var RIDER_GAP = 16;
+// The name keeps above its plane, or below it near the top, and inside the free part of the map; other labels make way.
+function placeRider(boxes){
+  var w = riderAt && !off.logs && seen(riderAt) && C.SceneTransforms.worldToWindowCoordinates(scene, riderAt), mb = mapBounds();
+  if(!w || w.x < mb[0] || w.x > mb[1] || w.y < 0 || w.y > over.clientHeight){ rider.style.display = 'none'; return; }
+  rider.style.display = 'block';
+  if(!rider.size){ rider.size = [rider.offsetWidth, rider.offsetHeight]; }
+  var bw = rider.size[0], bh = rider.size[1], x = Math.max(mb[0] + EDGE_PX, Math.min(mb[1] - bw - EDGE_PX, w.x - bw / 2)), y = w.y - bh - RIDER_GAP;
+  if(y < EDGE_PX){ y = w.y + RIDER_GAP; }
+  rider.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+  boxes.push([x, y, x + bw, y + bh]);
+  leaders.push([w.x, w.y, Math.max(x, Math.min(x + bw, w.x)), y < w.y ? y + bh : y]);
+}
 function placeOver(){
   leaders = [];
   projectOutline();
@@ -1136,7 +1333,7 @@ function placeOver(){
   }
   var shrink = Math.max(0.4, Math.min(1, TOLL_SCALE_M / viewer.camera.positionCartographic.height));
   var count = daysIn(FIRST), r = (TOLL_MIN + DAYS_K * Math.sqrt(count)) * shrink;
-  if(w && seen(siteAt) && !off.toll && cur >= FIRST.i){
+  if(w && seen(siteAt) && !off.toll && cur >= FIRST.i && !E[cur].roster){
     toll.style.display = 'block';
     toll.style.width = toll.style.height = 2 * r + 'px';
     toll.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
@@ -1149,6 +1346,7 @@ function placeOver(){
     toll.style.display = 'none';
     r = 0;
   }
+  placeRider(boxes);
   placeHead(boxes, r);
   placeTags(boxes);
   placeRings(boxes);
@@ -1435,12 +1633,19 @@ $('placeList').addEventListener('mouseover', function(ev){
 $('placeList').addEventListener('click', function(ev){ var b = ev.target.closest('[data-place]'); if(b){ pinPlace(b.dataset.place); } });
 // People: what is on the record about each, and their answer; a click opens the step.
 var GROUPS = [['convicted', L('Convicted or charged with the abuse')], ['fell', L('Lost a post or a title, or arrested, over ties to him')], ['known', L('Had ties to him; not charged')], ['decided', L('Decided the first case')], ['spoke', L('Spoke up')]];
+var faceOf = {}, inPeople = {};
+FIG.forEach(function(f){ if(f.photo){ faceOf[f.name] = f; } });
+faceOf['Andrew Mountbatten-Windsor'] = faceOf['Prince Andrew'];
+D.people.forEach(function(w){ inPeople[w.name] = 1; });
+inPeople['Prince Andrew'] = 1;
 $('who').innerHTML = GROUPS.map(function(g){
   return '<h3>' + g[1] + '</h3>' + D.people.filter(function(w){ return w.group === g[0]; }).map(function(w){
-    return '<button type="button" class="who" data-step="' + esc(w.step) + '"><b>' + esc(w.name) + '</b> <span class="lbl">' + esc(w.role) + '</span><br>' + esc(w.record) + '</button>';
+    return '<button type="button" class="who" data-step="' + esc(w.step) + '">' + (faceOf[w.name] ? face(faceOf[w.name], 40) : '') + '<b>' + esc(w.name) + '</b> <span class="lbl">' + esc(w.role) + '</span><br>' + esc(w.record) + '</button>';
   }).join('');
+}).join('') + '<h3>' + L('On the flight logs; not accused, or they deny it; none charged') + '</h3>' + FIG.filter(function(f){ return f.field && !inPeople[f.name]; }).map(function(f){
+  return '<button type="button" class="who" data-step="' + f.field + '" data-fig="' + f.key + '">' + face(f, 40) + '<b>' + esc(f.name) + '</b> <span class="lbl">' + esc(f.role) + '</span><br>' + flightsText(f.legs.length) + ', ' + L('{h} hours with Epstein aboard.', {h:hoursText(f)}) + ' ' + esc(f.note) + '</button>';
 }).join('');
-$('who').addEventListener('click', function(ev){ var b = ev.target.closest('[data-step]'); if(b){ setPlaying(false); setFollow(true); go(byId[b.dataset.step].i); showTab('tabNow'); } });
+$('who').addEventListener('click', function(ev){ var b = ev.target.closest('[data-step]'); if(b){ setPlaying(false); setFollow(true); go(byId[b.dataset.step].i); showTab('tabNow'); if(b.dataset.fig && fly1){ lightUp('fig:' + b.dataset.fig); } } });
 function backBtn(){ return '<p><button type="button" id="unpin">&#9654; ' + L('Back to story') + '</button></p>'; }
 function wireBack(){ $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); }; }
 // How close to look at a lone place: a building close, an island or the ranch wider, a town wider still.
@@ -1603,17 +1808,12 @@ $('restart').onclick = function(){ unpin(); setFollow(true); s = 0; cur = -1; se
 $('back').onclick = function(){ setPlaying(false); go(Math.max(0, cur - 1)); };
 $('next').onclick = function(){ setPlaying(false); go(Math.min(E.length - 1, cur + 1)); };
 $('card').addEventListener('click', function(ev){
-  var own = ev.target.closest('[data-own]');
-  if(own){ setPlaying(false); go(E.findIndex(function(e){ return e.id === own.dataset.own; })); return; }
   var b = ev.target.closest('[data-pick]');
   if(!b || !fly1){ return; }
-  pick = pick === b.dataset.pick ? null : b.dataset.pick;
   if(playing){ setPlaying(false); }
-  fly1.at = Infinity; drawLogs(1);                 // draw again from the start, lit the new way
-  card(); tickAt = -1; tick(fly1.order.length);
-  var on = {};
-  Object.keys(fly1.by).forEach(function(k){ if(fly1.by[k].hit){ k.split('>').forEach(function(c){ on[c] = 1; }); } });
-  for(var n = 0; n < fly1.dots.length; n++){ var dot = fly1.dots.get(n); dot.show = !pick || !!on[dot.id]; }
+  lightUp(pick === b.dataset.pick ? null : b.dataset.pick);
+  var f = pick && $('card').querySelector('.fig');
+  if(f){ f.scrollIntoView({block:'nearest'}); }
   var again = $('card').querySelector('[data-pick="' + b.dataset.pick + '"]');
   if(again){ again.focus(); }
 });
@@ -1630,11 +1830,11 @@ function enter(i, animate){
   if(i !== was || animate){
     setDone(i, animate && playing);
     if(follow){ glideTo(E[i].stages && playing ? stageView(E[i], 0) : viewOf(E[i], E[i].split && playing)); }
-    pulse(E[i].place);
+    if(!E[i].roster){ pulse(E[i].place); } else { hlFrom = -1e9; }   // a step of people has no one place
   }
   refresh();
   openLogs(E[i]);
-  drawLogs(animate && playing ? 0 : 1);
+  drawLogs(animate && playing && !E[i].roster ? 0 : 1);
 }
 // Paused, a step whose ends bunch together is shown close up on its ends.
 function restView(e){ return e.finish && e.finish.close ? backView(e.finish.keys, e.place) : viewOf(e); }
@@ -1652,7 +1852,8 @@ scene.preRender.addEventListener(function(){
   var u = stepU = s - spans[i].s, e = E[i];
   // The counters tick: the timeline redraws a few times a second.
   if(t - chartAt > 200){ chartAt = t; drawChart(); }
-  if(e.legs){ drawLogs(Math.max(0, Math.min(1, (u - GLIDE_S) / e.flyS)));
+  if(e.legs && e.roster){ if(fly1 && u >= GLIDE_S){ playRoster(Math.min(1, (u - GLIDE_S) / e.flyS)); } }
+  else if(e.legs){ drawLogs(Math.max(0, Math.min(1, (u - GLIDE_S) / e.flyS)));
     if(FOLLOW[e.id] && fly1 && u < GLIDE_S + e.flyS){ var ph = followView(e, fly1.at); if(ph !== e.phase){ e.phase = ph; if(follow){ glideTo(FOLLOW[e.id][ph][1]); } } } }
   // This step's lines draw after the camera's turn; a voyage draws slower.
   var dur = e.route ? ROUTE_DRAW_S : DRAW_S;

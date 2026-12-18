@@ -2,7 +2,7 @@
 
   python3 tools/build.py
 
-Reads places.csv, events.csv, flows.csv, people.csv, flights.csv, airports.csv and overture.csv; checks that every reference resolves, every date
+Reads places.csv, events.csv, flows.csv, people.csv, figures.csv, flights.csv, scans.csv, airports.csv and overture.csv; checks that every reference resolves, every date
 parses and every source has a link; writes data.js. Exits with a message on the first problem, so a bad row
 never reaches the page.
 """
@@ -17,8 +17,7 @@ KINDS = {'property', 'report', 'ruling', 'case', 'deal', 'custody', 'victims', '
          'files', 'abroad', 'people', 'travel'}
 PEOPLE = {'convicted', 'fell', 'known', 'decided', 'spoke'}
 PLACE_KINDS = {'property', 'state', 'court', 'jail', 'press', 'airport', 'bank', 'place', 'abroad', 'neighbor'}
-ONLY = {'commute', 'giuffre', 'clinton', 'andrew', 'trump', 'summers', 'glenn'}     # a step can keep only these flights of its dates
-WITH = {'M': 1, 'G': 2, 'C': 4, 'A': 8, 'T': 16, 'S': 32, 'J': 64}   # Maxwell, Giuffre, Clinton, Prince Andrew, Trump, Summers, John Glenn
+FIELDS = {'politics', 'business', 'science', 'stars'}   # the public figures on the flights, by field
 TIERS = {'record', 'reported', 'unverified'}
 LINES = {'report', 'case', 'deal', 'custody', 'victims', 'oversight', 'money', 'abroad'}
 STEP_DEG = 0.02              # the jet's track: a point about every 2 km
@@ -72,7 +71,25 @@ def media(text, where):
     return out
 
 
-def events(pl):
+def figures():
+    out = []
+    for r in rows('figures.csv'):
+        where = f"figure {r['key']}"
+        if r['field'] not in FIELDS | {''}:
+            fail(f"{where}: unknown field {r['field']}")
+        f = {k: r[k] for k in ('key', 'name', 'field', 'role', 'note', 'after', 'step', 'photo', 'credit')}
+        f['page'] = r['photo_page']
+        f['sources'] = sources(r['sources'], where) if r['field'] else []
+        if r['after']:
+            f['afterSrc'] = sources(r['after_source'], where)[0]
+            f['afterDate'] = r['after_date'] and date.fromisoformat(r['after_date']).isoformat()
+        if r['field'] and not (r['role'] and r['note']):
+            fail(f'{where}: no role or no answer')
+        out.append(f)
+    return out
+
+
+def events(pl, only):
     out, last = [], ''
     for r in rows('events.csv'):
         where = 'event ' + r['id']
@@ -94,12 +111,12 @@ def events(pl):
         if r['logs'] == 'jet':
             e['jet'] = True
         elif r['logs']:
-            span, _, only = r['logs'].partition(' +')
+            span, _, who = r['logs'].partition(' +')
             e['logs'] = span.split('..')
-            if only:
-                if only not in ONLY:
-                    fail(f'{where}: unknown flight filter {only}')
-                e['only'] = only
+            if who:
+                if who not in only:
+                    fail(f'{where}: unknown flight filter {who}')
+                e['only'] = who
             if len(e['logs']) != 2 or not date.fromisoformat(e['logs'][0]) <= date.fromisoformat(e['logs'][1]):
                 fail(f"{where}: bad log dates {r['logs']}")
         out.append(e)
@@ -135,25 +152,37 @@ def people(ev):
     return out
 
 
-def logs():
-    # Every logged flight: [date, from, to, Epstein listed (1 yes, 0 no, -1 no passenger list), the sum of
-    # WITH for those aboard, 1 if added from the scans or the press]. No one else is named.
-    ap = {r['code']: [r['city'], float(r['lat']), float(r['lon'])] for r in rows('airports.csv')}
-    ap.update({r['code']: [r['city'], float(r['lat']), float(r['lon'])] for r in rows('jet_airports.csv')})
+def logs(fig):
+    # Every logged flight: [date, from, to, Epstein listed (1 yes, 0 no, -1 no passenger list), the figures aboard (their
+    # places in figures.csv), 1 if added from the scans or the press, 0 (no track), flight number, page of the scanned
+    # logbook (0: none), hours in that logbook (null: not read)]. The last three only where a figure is aboard.
+    ap, home = {}, {'US', 'VI', 'PR'}
+    for r in rows('airports.csv') + rows('jet_airports.csv'):
+        ap[r['code']] = [r['city'], float(r['lat']), float(r['lon']), int(r.get('country', 'US') not in home)]
+    at = {f['key']: n for n, f in enumerate(fig)}
+    scan = {(r['date'], r['flight'], r['from'], r['to']): (int(r['page']), float(r['hours']) if r['hours'] else None) for r in rows('scans.csv')}
     listed = {'yes': 1, 'no': 0, '': -1}
-    legs = []
+    legs, used = [], set()
     cols = {'date', 'aircraft', 'flight', 'from', 'to', 'epstein', 'with'}
     for r in rows('flights.csv') + rows('flights_added.csv'):
         date.fromisoformat(r['date'])
-        if set(r) - {'source'} != cols or set(r['with']) - set(WITH) or r['epstein'] not in listed:
+        who = r['with'].split()
+        if set(r) - {'source'} != cols or set(who) - set(at) or r['epstein'] not in listed:
             fail(f'flights.csv: unexpected column or value in {r}')
-        legs.append([r['date'], r['from'], r['to'], listed[r['epstein']], sum(WITH[c] for c in r['with']), int('source' in r)])
+        leg = [r['date'], r['from'], r['to'], listed[r['epstein']], [at[w] for w in who], int('source' in r)]
+        if set(who) - {'maxwell'}:
+            key = (r['date'], r['flight'], r['from'], r['to'])
+            used.add(key)
+            leg += [0, r['flight'], *scan.get(key, (0, None))]
+        legs.append(leg)
+    if set(scan) - used:
+        fail(f'scans.csv: no such flight {sorted(set(scan) - used)[0]}')
     legs.sort(key=lambda l: l[0])
     return {'airports': ap, 'legs': legs}
 
 
 def jet():
-    # The campaign's day on Epstein's former jet: [date, from, to, -1, 0, 0, [[lat, lon, meters above the airports], ...]].
+    # The campaign's day on Epstein's former jet: [date, from, to, -1, [], 0, [[lat, lon, meters above the airports], ...]].
     # The plane's own reports, evened out to a point every STEP_DEG so it moves steadily; gaps are joined straight.
     legs = {}
     for r in rows('jet.csv'):
@@ -172,7 +201,7 @@ def jet():
             lat, lon, alt = (u + (v - u) * f for u, v in zip(p[i], p[i + 1]))
             field = p[0][2] + (p[-1][2] - p[0][2]) * k / n
             track.append([round(lat, 4), round(lon, 4), max(0, round(alt - field))])
-        out.append([day, a, b, -1, 0, 0, track])
+        out.append([day, a, b, -1, [], 0, track])
     return out
 
 
@@ -193,13 +222,17 @@ def footprints():
 
 def main():
     pl = places()
-    ev = events(pl)
+    fig = figures()
+    ev = events(pl, FIELDS | {'commute'} | {f['key'] for f in fig})
+    bad = [f['key'] for f in fig if f['step'] and f['step'] not in {e['id'] for e in ev}]
+    if bad:
+        fail(f'figures.csv: unknown step for {bad}')
     fl = flows(pl, ev)
     fp = footprints()
-    lg = logs()
+    lg = logs(fig)
     who = people(ev)
     jt = jet()
-    body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'people': who, 'logs': lg, 'jet': jt, 'buildings': fp},
+    body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'people': who, 'figures': fig, 'logs': lg, 'jet': jt, 'buildings': fp},
                       ensure_ascii=False, separators=(',', ':'))
     (ROOT / 'data.js').write_text('// Built by tools/build.py from data/. Do not edit.\nwindow.DATA = ' + body + ';\n', encoding='utf-8')
     print(f'{len(ev)} events, {len(fl)} flows, {sum(not l[5] for l in lg['legs'])} flights, {len(fp)} footprints, {len(body)//1024} KB')
