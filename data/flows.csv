@@ -1,0 +1,20 @@
+event,legs,tier,line,label,tag
+grandjury,pbpd>sao,record,report,Palm Beach police take the case to the State Attorney,
+fbi,pbpd>fbiwpb,record,report,Palm Beach police refer the case to the FBI,
+draft,fbiwpb>usaowpb,record,case,The FBI brings the case to a federal prosecutor,
+draft,usaowpb>usaomia,record,case,A 60-count draft indictment goes to her supervisors (placed at the Miami headquarters),60 counts
+review,usaomia>doj,record,deal,Epstein's lawyers take the deal over the US Attorney's head,
+review,doj>usaomia,record,deal,Deputy Attorney General's office: it will not intervene,
+plea,pbcourt>stockade,record,custody,Sentenced and jailed the same day,18 months
+work,stockade>workoffice,record,custody,Work release: 12 hours a day at a lawyer's office (placed approximately),12 h a day
+herald,capitol>doj,record,oversight,Senator Sasse asks the Justice Department's watchdog to investigate,
+arrest,paris>teterboro>mcc,record,custody,"From Paris to Teterboro, arrested, then to the Metropolitan Correctional Center",
+maxwell,bradford>mdc,record,custody,"Maxwell, from New Hampshire to jail in Brooklyn",
+wild,fedwpb>eleventh,record,victims,Courtney Wild appeals to the Eleventh Circuit,
+banks,jpm>usvi,record,money,JPMorgan Chase pays the US Virgin Islands,$75 million
+banks,lsj>usvi,record,money,"From the islands' sale, to a trust for victims",$30 million
+bryan,tallahassee>bryan,record,custody,"Maxwell, from FCI Tallahassee to a minimum-security camp",
+act,capitol>doj,record,oversight,Congress orders the files released within 30 days,30 days
+andrew,doj>sandringham,reported,abroad,"Disclosures in the files, followed by an arrest in England (as reported)",
+sullivan,dcourt>doj,record,victims,"The court orders fewer redactions, or reasons",
+override,capitol>doj,record,oversight,"A second law, passed over a veto",

@@ -1,0 +1,41 @@
+"""The build refuses bad rows: a line to an unknown place, a step with no link, an unknown kind.
+
+  python3 tests/test_build.py
+"""
+import shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(edit):
+    # Copy the repo's tools and data, break one file, build.
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        shutil.copytree(ROOT / 'tools', t / 'tools')
+        shutil.copytree(ROOT / 'data', t / 'data')
+        edit(t / 'data')
+        return subprocess.run([sys.executable, str(t / 'tools' / 'build.py')], capture_output=True, text=True)
+
+
+def add_line(name, line):
+    def edit(d):
+        with open(d / name, 'a', encoding='utf-8') as f:
+            f.write(line + '\n')
+    return edit
+
+
+ok = run(lambda d: None)
+assert ok.returncode == 0, ok.stderr
+assert '38 events' in ok.stdout, ok.stdout
+
+bad = run(add_line('flows.csv', 'npa,usaomia>atlantis,record,deal,"nowhere",'))
+assert bad.returncode != 0 and 'bad legs' in bad.stderr, bad.stderr
+
+nolink = run(add_line('events.csv', 'zz,2026-12-31,,files,doj,T,X,a source without a link,,'))
+assert nolink.returncode != 0 and 'without a link' in nolink.stderr, nolink.stderr
+
+kind = run(add_line('events.csv', 'zz,2026-12-31,,rumor,doj,T,X,A|https://example.org,,'))
+assert kind.returncode != 0 and 'unknown kind' in kind.stderr, kind.stderr
+
+print('build tests pass')
