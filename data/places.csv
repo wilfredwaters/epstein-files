@@ -32,3 +32,12 @@ jpm,JPMorgan Chase,40.75598,-73.97597,bank,"JPMorgan Chase headquarters, 270 Par
 usvi,USVI government,18.34247,-64.92918,state,"Government House, Charlotte Amalie, St. Thomas (OpenStreetMap way 323829748)."
 dcourt,"Federal court, Washington",38.89287,-77.01623,court,"E. Barrett Prettyman US Courthouse, 333 Constitution Avenue NW (OpenStreetMap relation 380762)."
 sandringham,"Sandringham, England",52.82983,0.51375,abroad,"The Sandringham estate, Norfolk (OpenStreetMap way 38773505), where reports said police arrested Andrew Mountbatten-Windsor."
+pbi,Palm Beach airport,26.68569,-80.09289,airport,"Palm Beach International Airport (OpenStreetMap way 209830458), the airport serving the Palm Beach house."
+stt,St. Thomas airport,18.33477,-64.97245,airport,"Cyril E. King Airport, St. Thomas (OpenStreetMap way 224549049), the airport nearest the islands."
+newalbany,"New Albany, Ohio",40.08117,-82.80879,place,The town outside Columbus (OpenStreetMap relation 182610) where Les Wexner lives and where Epstein bought a house in 1993 (Wikipedia). Placed at the town.
+embassy,"British Embassy, Washington",38.91994,-77.06274,abroad,3100 Massachusetts Avenue NW (OpenStreetMap way 189777149).
+fca,"Financial regulator, London",51.54223,-0.00955,abroad,"The UK Financial Conduct Authority, 12 Endeavour Square, Stratford (OpenStreetMap way 487761993)."
+jfk,John F. Kennedy Airport,40.6413,-73.7781,airport,"New York's main international airport, where the September 2002 Africa trip begins in the flight log."
+apollo,"Apollo, 9 West 57th Street",40.76384,-73.97495,bank,The New York headquarters of Apollo Global Management (OpenStreetMap way 86216906).
+sante,"La Santé prison, Paris",48.83388,2.33974,jail,The Paris prison (OpenStreetMap way 122574233).
+london,London,51.5074,-0.1278,abroad,The city. Reports place Peter Mandelson's arrest in London; the place is not given.

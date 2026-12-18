@@ -15,6 +15,7 @@ banks,jpm>usvi,record,money,JPMorgan Chase pays the US Virgin Islands,$75 millio
 banks,lsj>usvi,record,money,"From the islands' sale, to a trust for victims",$30 million
 bryan,tallahassee>bryan,record,custody,"Maxwell, from FCI Tallahassee to a minimum-security camp",
 act,capitol>doj,record,oversight,Congress orders the files released within 30 days,30 days
+mandarrest,doj>london,reported,abroad,"Emails in the files, followed by an arrest in London (as reported)",
 andrew,doj>sandringham,reported,abroad,"Disclosures in the files, followed by an arrest in England (as reported)",
 sullivan,dcourt>doj,record,victims,"The court orders fewer redactions, or reasons",
 override,capitol>doj,record,oversight,"A second law, passed over a veto",

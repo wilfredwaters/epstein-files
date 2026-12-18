@@ -172,6 +172,10 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   .lay label,.cats button{min-height:32px}
   .strike.big i{left:-110px;top:-110px;width:220px;height:220px}
 }
+#tick{display:block;font-variant-numeric:tabular-nums}
+.who{display:block;width:100%;text-align:left;margin:0 0 6px;padding:7px 9px;font:inherit;font-size:12.5px;line-height:1.35;white-space:normal}
+#tabPeople>.lbl{font-size:12px}
+#who h3{font-size:12px;margin:12px 0 6px}
 </style>
 </head>
 <body>
@@ -218,12 +222,13 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
   <h1>Told in 1996: Jeffrey Epstein, the Deal and the Files</h1>
   <p class="sub">How police, prosecutors, jailers and the Justice Department handled reports about Jeffrey Epstein, from an FBI complaint in 1996 to the fight over the Epstein files in 2026. From court records, Justice Department reports and the press. Content warning: sexual abuse of minors, suicide.</p>
-  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button><button type="button" role="tab" data-tab="tabPeople" aria-selected="false">People</button></div>
   <div id="legendPane" class="tab" role="tabpanel">
     <div id="key" class="lay"></div>
     <p><button id="aboutBtn" type="button">About and sources</button> <button id="tourBtn" type="button">Take the tour</button></p>
   </div>
   <div id="tabPlaces" class="tab" role="tabpanel" hidden><ol id="placeList"></ol></div>
+  <div id="tabPeople" class="tab" role="tabpanel" hidden><p class="lbl">Being named here, or in the files, is not evidence of a crime. Each entry says what is on the record and opens its step, with sources.</p><div id="who"></div></div>
 </div>
 </div>
 
@@ -232,7 +237,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <p><span class="big" id="introN"></span><br>days passed between the first complaint about Jeffrey Epstein on record at the FBI, in September 1996, and his arrest on federal charges in July 2019.</p>
   <p>In between, Palm Beach police built a case, federal prosecutors drafted a 60-count indictment, and the US Attorney settled it with a secret deal: he served less than 13 months in a county jail, with work release. Victims were not told. Epstein died in a federal jail before trial. Ghislaine Maxwell was convicted in 2021.</p>
   <ul>
-    <li><b>Gold lines</b> are reports to the authorities; <b>green</b> the federal case; <b>pink</b> the deal and its review; <b>white</b> arrests, jails and transfers; <b>cyan</b> the victims' fight in court; <b>blue</b> Congress and oversight; <b>orange</b> money paid.</li>
+    <li><b>Gold lines</b> are reports to the authorities; <b>green</b> the federal case; <b>pink</b> the deal and its review; <b>white</b> arrests, jails and transfers; <b>cyan</b> the victims' fight in court; <b>blue</b> Congress and oversight; <b>orange</b> money paid; <b>violet</b> logged flights.</li>
     <li>The <b>gold circle</b> on the Palm Beach house counts the days since the FBI was told, until the arrest.</li>
     <li><b>Thick</b> lines are on the record; <b>thin and paler</b> are reported links. Only the current step's lines show.</li>
   </ul>
@@ -246,16 +251,23 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
     <li><b>The handling of the case</b>, step by step: who was told, who decided, and what followed. The 2005–2009 steps follow the Justice Department's Office of Professional Responsibility (OPR) report of November 2020, which reviewed hundreds of thousands of records and more than 60 witnesses. Later steps follow court rulings, the Justice Department's Inspector General, and the press, named in each step.</li>
     <li><b>Places</b> are at their mapped buildings (OpenStreetMap through Nominatim, and Overture Maps places). Where the sources do not say which office acted (the FBI in 1996 and in West Palm Beach, the work-release office, the prosecutors' supervisors), the place is approximate and its note says so.</li>
     <li><b>Epstein's homes</b> are shown because the sources tie events to them: the police search of the Palm Beach house, the townhouse search, the flight from Paris. All have since been sold; the Palm Beach house was demolished in 2021.</li>
-    <li><b>The counter</b> runs from the FBI form dated 3 September 1996 to the arrest on 6 July 2019.</li>
+    <li><b>The counter</b> runs from the FBI form dated September 3, 1996, to the arrest on July 6, 2019.</li>
     <li><b>Numbers</b>: the girls identified (Wikipedia gives 36 for the police and at least 35 for the FBI; the lower is shown), the draft indictment (60 counts, OPR), time served (less than 13 months of 18, OPR), compensation (about $121 million to 136 claimants, Wikipedia), pages released and withheld (the Justice Department's figures in court, July 2026).</li>
+  </ul>
+  <h3>The flights</h3>
+  <ul>
+    <li><b>1,490 flights</b>, November 1995 to December 2015, from a public transcription of the logs released in court and under freedom of information law (<a href="https://github.com/valinux/flight-logs-explorer" target="_blank" rel="noopener">flight-logs-explorer</a>). A second transcription has 1,508. Neither was checked page by page against the scans here, so single flights may be wrong.</li>
+    <li>The logs are incomplete: they start in 1995, follow mostly two planes, and thin out after 2005. 270 flights have no passenger list.</li>
+    <li>13 flights have an airport code that could not be placed, and some begin and end at one airport; they are counted, not drawn. Arcs join airports; they are not flight paths.</li>
+    <li>Passengers were dropped before the data reached this map. Only whether the pilots listed Epstein is kept.</li>
   </ul>
   <h3>What is not here</h3>
   <ul>
-    <li>The flight logs, the contact books and the names in the files. Appearing in a document is not evidence of a crime, and the map does not list people who were not charged.</li>
+    <li>The contact books, and the passenger lists in the flight logs. Appearing in a document is not evidence of a crime. The map names people only where a court, a regulator, an official record or major news reports already do, and gives their answer.</li>
     <li>Survivors' names, except Maria Farmer and Courtney Wild, who went to court and the press under their own names.</li>
     <li>The cause of Epstein's death beyond the official findings: the medical examiner ruled suicide and the Inspector General found no evidence contradicting the FBI's finding of no criminality; some experts dispute it.</li>
     <li>Florida's own review of the state prosecution and the work-release program, announced in August 2019; its outcome is not covered.</li>
-    <li>Most of the files: 2.5 million pages were still withheld when this map was made (18 December 2026).</li>
+    <li>Most of the files: 2.5 million pages were still withheld when this map was made (December 18, 2026).</li>
   </ul>
   <h3>Every step and its sources</h3>
   <table id="srcTable"></table>
@@ -304,7 +316,8 @@ var LINE = {
 var TIER = {record:[L('On the record (thick line)'), 'solid'], reported:[L('Reported link (thin, paler line)'), 'thin'], unverified:[L('Unconfirmed (thin, paler line)'), 'thin']};
 var KIND = {property:[L('Property'), '#b388ff'], report:[L('Report'), WARN], ruling:[L('Court'), '#00ff6a'], case:[L('Federal case'), '#00ff6a'],
   deal:[L('The deal'), '#ff5ccd'], custody:[L('Custody'), '#ffffff'], victims:[L('Victims'), '#00e5ff'], office:[L('Office'), '#cfd2d6'],
-  press:[L('Press'), '#4da6ff'], probe:[L('Oversight'), '#4da6ff'], money:[L('Money'), '#ff7b00'], files:[L('The files'), '#4da6ff'], abroad:[L('Abroad'), '#c6ff00']};
+  press:[L('Press'), '#4da6ff'], probe:[L('Oversight'), '#4da6ff'], money:[L('Money'), '#ff7b00'], files:[L('The files'), '#4da6ff'], abroad:[L('Abroad'), '#c6ff00'],
+  people:[L('People'), '#ffd9a0'], travel:[L('Flights'), '#b388ff']};
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -327,6 +340,29 @@ var byId = {};
 E.forEach(function(e){ byId[e.id] = e; });
 var FIRST = byId.farmer, ARREST = byId.arrest, JAILED = byId.plea, FREED = byId.release;
 Object.keys(P).forEach(function(k){ P[k].key = k; });
+
+// --- The flight logs: every logged flight in a step's span of dates --------------------
+//
+//   flights.csv --> the step's flights, in date order --> one arc per pair of airports, wider with every flight
+//
+// A trip (few flights) draws leg by leg behind a plane; a span of years draws as a time-lapse.
+var FLY_HUE = '#b388ff', TRIP_MAX = 30, FLY_S = 8, TOP_PORTS = 6;
+var PORTS = D.logs.airports, LEGS = D.logs.legs, STORY = Object.keys(P);   // STORY: the story's own places, without airports
+E.forEach(function(e){
+  if(!e.logs){ return; }
+  e.legs = LEGS.filter(function(l){ return l[0] >= e.logs[0] && l[0] <= e.logs[1]; });
+  e.trip = e.legs.length <= TRIP_MAX;
+  var n = {};
+  e.legs.forEach(function(l){ n[l[1]] = (n[l[1]] || 0) + 1; if(l[2] !== l[1]){ n[l[2]] = (n[l[2]] || 0) + 1; } });
+  // Labels: every stop of a trip; the busiest airports of a longer span, with their flights.
+  var top = Object.keys(n).filter(function(c){ return PORTS[c]; }).sort(function(a, b){ return n[b] - n[a]; });
+  e.ports = top;
+  e.also = (e.trip ? top : top.slice(0, TOP_PORTS)).map(function(c){
+    var k = 'air:' + e.id + ':' + c;
+    P[k] = {key:k, kind:'airport', name:PORTS[c][0] + (e.trip ? '' : ': ' + L('{n} flights', {n:num(n[c])})), lat:PORTS[c][1], lon:PORTS[c][2], note:''};
+    return k;
+  });
+});
 var spans = [], total = 0;
 function kmBetween(a, b){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(P[a].lon, P[a].lat), C.Cartographic.fromDegrees(P[b].lon, P[b].lat)).surfaceDistance / 1000; }
 function farKm(e, k){ return kmBetween(e.place, k); }
@@ -383,6 +419,7 @@ E.forEach(function(e){
   if(e.stages){ d += (e.stages.length - 1) * (GLIDE_S + DRAW_S); }
   if(e.split || e.finish){ d += GLIDE_S + DRAW_S; }
   if(D.flows.some(function(f){ return f.event === e.id && f.tag; })){ d += TAG_HOLD_S; }
+  if(e.legs){ d = Math.max(d, GLIDE_S + FLY_S + HOLD_MIN_S); }
   d = Math.max(d, GLIDE_S + HOLD_MIN_S);
   if(SPIN[e.id]){ e.spinAt = GLIDE_S + DRAW_S; d = Math.max(d, e.spinAt + GLIDE_S + SPIN_S); }   // lines drawn, then one turn
   spans.push({s:total, d:d}); total += d;
@@ -424,7 +461,8 @@ names.alpha = 0.85;
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 var VIEWS = {world:{lon:-62, lat:30, km:14000, pitch:-90}};  // the end: the globe, the Americas and Europe
 // Steps that need their own view.
-var STEP_VIEW = {};
+var STEP_VIEW = {clinton:{lon:-18, lat:8, km:15500, pitch:-90}, flights:{lon:-52, lat:34, km:9800, pitch:-90}, flying:{lon:-62, lat:32, km:8200, pitch:-90},
+  after:{lon:-58, lat:34, km:9000, pitch:-90}, pilot:{lon:-48, lat:34, km:10500, pitch:-90}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
 $('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(restView(E[cur])); } };
@@ -440,7 +478,7 @@ var feet = null, feetSite = null;
 var bySite = {};
 D.buildings.forEach(function(b){
   var c = b.r[0], best = null, bd = Infinity;
-  Object.keys(P).forEach(function(k){ var d = Math.hypot((P[k].lon - c[0]) * Math.cos(P[k].lat * Math.PI / 180), P[k].lat - c[1]); if(d < bd){ bd = d; best = k; } });
+  STORY.forEach(function(k){ var d = Math.hypot((P[k].lon - c[0]) * Math.cos(P[k].lat * Math.PI / 180), P[k].lat - c[1]); if(d < bd){ bd = d; best = k; } });
   (bySite[best] = bySite[best] || []).push(b);
 });
 // Sites closer than this share one build, so Foley Square's courthouse, jail and FBI office stand together.
@@ -578,6 +616,80 @@ var flows = D.flows.map(function(f, k){
   return fl;
 });
 
+// The current step's logged flights, built when the step opens and freed when it closes.
+var fly1 = null;
+function planeImage(){
+  var c = document.createElement('canvas'); c.width = c.height = 64;
+  var x = c.getContext('2d');
+  x.beginPath();
+  [[62,32],[54,28],[40,28],[24,6],[18,6],[26,28],[12,28],[6,20],[2,20],[5,32],[2,44],[6,44],[12,36],[26,36],[18,58],[24,58],[40,36],[54,36]].forEach(function(q, i){ if(i){ x.lineTo(q[0], q[1]); } else { x.moveTo(q[0], q[1]); } });
+  x.closePath(); x.lineJoin = 'round'; x.lineWidth = 5; x.strokeStyle = '#000'; x.stroke(); x.fillStyle = '#fff'; x.fill();
+  return c.toDataURL();
+}
+var plane = viewer.entities.add({position:siteAt, billboard:{image:planeImage(), width:34, height:34, disableDepthTestDistance:Infinity, show:false}});
+function clearLogs(){
+  if(fly1){ scene.primitives.remove(fly1.lines); scene.primitives.remove(fly1.dots); fly1 = null; }
+  plane.billboard.show = false;
+}
+function openLogs(e){
+  clearLogs();
+  if(!e || !e.legs || off.logs){ return; }
+  var f = {e:e, lines:new C.PolylineCollection(), dots:new C.PointPrimitiveCollection(), by:{}, order:[], at:0};
+  var col = C.Color.fromCssColorString(FLY_HUE);
+  e.legs.forEach(function(l){
+    var a = PORTS[l[1]], b = PORTS[l[2]], k = l[1] < l[2] ? l[1] + '>' + l[2] : l[2] + '>' + l[1];
+    if(!a || !b || l[1] === l[2]){ f.order.push(null); return; }   // counted, not drawn: no airport found, or a local flight
+    if(!f.by[k]){
+      var A = {lat:a[1], lon:a[2]}, B = {lat:b[1], lon:b[2]}, flip = l[1] > l[2], arc = flip ? legPts(B, A, 0) : legPts(A, B, 0);
+      f.by[k] = {k:k, pts:arc.pts, n:0, him:0};
+      f.by[k].line = f.lines.add({positions:arc.pts, width:2, show:false, id:{log:f.by[k]}, material:C.Material.fromType('Color', {color:col.withAlpha(e.trip ? 1 : 0.6)})});
+    }
+    f.order.push({r:f.by[k], back:l[1] > l[2], him:l[3] === 1});
+  });
+  e.ports.forEach(function(c){ f.dots.add({position:C.Cartesian3.fromDegrees(PORTS[c][2], PORTS[c][1], 30), pixelSize:e.trip ? 7 : 4, color:C.Color.WHITE, outlineColor:col, outlineWidth:1.5}); });
+  scene.primitives.add(f.lines); scene.primitives.add(f.dots);
+  fly1 = f;
+}
+function flyWidth(n){ return Math.min(9, 1.5 + Math.log(n) / Math.LN2); }
+// Draw the first x (0 to 1) of the step's flights.
+function drawLogs(x){
+  var f = fly1;
+  if(!f){ return; }
+  var upTo = x * f.order.length, whole = Math.floor(upTo + 1e-6);
+  if(whole < f.at){ f.at = 0; Object.keys(f.by).forEach(function(k){ var q = f.by[k]; q.n = q.him = 0; q.line.show = false; q.line.positions = q.pts; }); }
+  for(; f.at < whole; f.at++){
+    var o = f.order[f.at];
+    if(!o){ continue; }
+    o.r.n++; if(o.him){ o.r.him++; }
+    if(f.e.trip && o.r.n === 1){ o.r.line.positions = o.r.pts; }
+    o.r.line.show = true; o.r.line.width = f.e.trip ? 5 : flyWidth(o.r.n);
+  }
+  var now = f.e.trip && whole < f.order.length ? f.order[whole] : null;
+  plane.billboard.show = !!now;
+  if(now){
+    var pts = now.back ? now.r.pts.slice().reverse() : now.r.pts, i = Math.max(1, Math.round((upTo - whole) * (pts.length - 1)));
+    if(!now.r.n){ now.r.line.positions = pts.slice(0, i + 1); now.r.line.show = true; now.r.line.width = 5; }
+    plane.position = pts[i];
+    var w1 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[i]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, pts[i - 1]);
+    plane.billboard.show = seen(pts[i]);
+    if(w0 && w1){ plane.billboard.rotation = Math.atan2(-(w1.y - w0.y), w1.x - w0.x); }
+  }
+  tick(Math.min(whole, f.order.length));
+}
+// The running count under the step's title.
+var tickAt = -1;
+function tick(n){
+  var el = $('tick');
+  if(!el || n === tickAt && el.textContent){ return; }
+  tickAt = n;
+  var l = fly1.e.legs[Math.max(0, n - 1)];
+  el.textContent = L('{n} of {all} flights · {d}', {n:num(n), all:num(fly1.e.legs.length), d:DAYF.format(day(l[0]))});
+}
+function logTip(q){
+  var ab = q.k.split('>').map(function(c){ return PORTS[c][0] + ' (' + c + ')'; });
+  return '<b style="color:' + FLY_HUE + '">' + esc(ab.join(' – ')) + '</b><br>' + L('{n} flights drawn, either way', {n:num(q.n)}) + '<br>' + L('Epstein listed on {n}', {n:num(q.him)});
+}
+
 // --- Markers -------------------------------------------------------------------------
 
 var NODE = {property:{px:12, fill:'#b388ff', ring:'#000000'}, state:{px:11, fill:'#ffffff', ring:'#000000'}, court:{px:11, fill:'#00ff6a', ring:'#000000'},
@@ -613,7 +725,7 @@ var toll = document.createElement('div');
 toll.className = 'toll days';
 toll.innerHTML = '<i></i><b></b><s></s>';
 over.appendChild(toll);
-function tollTip(){ return L('{n} days since the FBI was told, in September 1996', {n:num(daysIn(FIRST))}) + (cur >= ARREST.i ? '<br>' + L('Arrested on federal charges, 6 July 2019') : ''); }
+function tollTip(){ return L('{n} days since the FBI was told, in September 1996', {n:num(daysIn(FIRST))}) + (cur >= ARREST.i ? '<br>' + L('Arrested on federal charges, July 6, 2019') : ''); }
 toll.onmouseenter = toll.onmousemove = function(ev){ tip('<b>' + L('Days since the FBI was told') + '</b><br>' + tollTip(), ev.clientX, ev.clientY); if(!pinned){ det('p:' + HOME + cur, function(){ return placeHtml(HOME); }); } };
 toll.onmouseleave = function(){ $('tip').hidden = true; };
 toll.onclick = function(){ pinPlace(HOME); };
@@ -642,7 +754,8 @@ function labelled(){
   var focus = hotEvent != null ? hotEvent : cur;
   if(ended && lastStep() && hotEvent == null){ return on; }
   var ev = E[focus];
-  on[ev.place] = true;
+  if(!ev.legs){ on[ev.place] = true; }          // a flight step names its airports instead
+  if(ev.legs && off.logs){ return on; }
   (ev.also || []).forEach(function(k){ on[k] = true; });
   ev.flows.forEach(function(fl){ if(fl.on() && fl.done > 0){ fl.f.legs.forEach(function(k){ on[k] = true; }); } });
   return on;
@@ -673,20 +786,26 @@ function boxInRing(b, r){
 }
 // The lines drawn on screen, refreshed each frame: no label, tag or ring name sits across one.
 var arcSegs = [], ARC_PAD = 3;
+// A drawn line, up to its point n, as screen segments no label may sit on.
+function addSegs(pts, n, step){
+  var prev = null;
+  for(var j = 0; j <= n; j = j < n && j + step > n ? n : j + step){
+    var p = pts[j], w = seen(p) && C.SceneTransforms.worldToWindowCoordinates(scene, p);
+    if(w && prev){ arcSegs.push([prev.x, prev.y, w.x, w.y, Math.min(prev.x, w.x), Math.min(prev.y, w.y), Math.max(prev.x, w.x), Math.max(prev.y, w.y)]); }
+    prev = w || null;
+    if(j === n){ break; }
+  }
+}
 function projectArcs(){
   arcSegs = [];
+  // A trip's flights count as lines; hundreds of routes would leave no room for any label.
+  if(fly1 && fly1.e.trip){ Object.keys(fly1.by).forEach(function(k){ var q = fly1.by[k]; if(q.line.show){ addSegs(q.pts, q.pts.length - 1, 2); } }); }
   flows.forEach(function(fl){
     if(!(fl.on() && lit(fl.ev) && fl.done > 0)){ return; }
     fl.legs.forEach(function(leg){
       var sh = leg.shown();
       if(sh <= 0){ return; }
-      var n = Math.round(sh * leg.n), step = Math.max(1, Math.floor(leg.n / 48)), prev = null;
-      for(var j = 0; j <= n; j = j < n && j + step > n ? n : j + step){
-        var p = leg.pts[j], w = seen(p) && C.SceneTransforms.worldToWindowCoordinates(scene, p);
-        if(w && prev){ arcSegs.push([prev.x, prev.y, w.x, w.y, Math.min(prev.x, w.x), Math.min(prev.y, w.y), Math.max(prev.x, w.x), Math.max(prev.y, w.y)]); }
-        prev = w || null;
-        if(j === n){ break; }
-      }
+      addSegs(leg.pts, Math.round(sh * leg.n), Math.max(1, Math.floor(leg.n / 48)));
     });
   });
 }
@@ -1054,7 +1173,8 @@ function card(){
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
     + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
-  $('caption').innerHTML = '<span class="d">' + esc(when(e)) + '</span>' + esc(e.title);
+  $('caption').innerHTML = '<span class="d">' + esc(when(e)) + '</span>' + esc(e.title) + (e.legs && !off.logs ? '<span class="lbl" id="tick"></span>' : '');
+  tickAt = -1;
 }
 
 // --- Timeline: a mark per step at its date; the cargo's years in hangar 12; the blast -----
@@ -1065,6 +1185,9 @@ var PAD_L = 14, PAD_R = 14, PAD_T = 6, PAD_B = 16;
 var JAIL_COL = '#ff5c5c';
 function xOfT(t){ return PAD_L + (t - T0) / (T1 - T0) * (cv.clientWidth - PAD_L - PAD_R); }
 function tAt(ev){ var r = cv.getBoundingClientRect(); return T0 + (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R) * (T1 - T0); }
+var perYear = {};
+LEGS.forEach(function(l){ var y = l[0].slice(0, 4); perYear[y] = (perYear[y] || 0) + 1; });
+var perYearMax = Math.max.apply(null, Object.keys(perYear).map(function(y){ return perYear[y]; }));
 function drawChart(){
   var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   if(cv.width !== W * dpr || cv.height !== H * dpr){ cv.width = W * dpr; cv.height = H * dpr; }
@@ -1079,6 +1202,14 @@ function drawChart(){
     cx.beginPath(); cx.moveTo(x, PAD_T); cx.lineTo(x, base); cx.stroke();
     if(y % (W > 500 ? 5 : 10) === 0){ cx.fillText(y, x - 11, H - 3); }
   }
+  // Flights logged, a bar a year, behind the marks.
+  cx.fillStyle = FLY_HUE;
+  Object.keys(perYear).forEach(function(y){
+    var x0 = xOfT(Date.UTC(+y, 0, 1)), x1 = xOfT(Date.UTC(+y + 1, 0, 1)), h = (mid - PAD_T) * perYear[y] / perYearMax;
+    cx.globalAlpha = Date.UTC(+y, 0, 1) <= nowT() ? 0.45 : 0.18;
+    cx.fillRect(x0 + 1, mid - h, x1 - x0 - 2, h);
+  });
+  cx.globalAlpha = 1;
   // From the FBI report to the arrest: a gold band, filled up to the story's date.
   var a = xOfT(FIRST.t), b = xOfT(ARREST.t), now = xOfT(Math.min(nowT(), ARREST.t));
   cx.fillStyle = 'rgba(255,183,3,.18)'; cx.fillRect(a, mid + 2, b - a, band);
@@ -1086,8 +1217,9 @@ function drawChart(){
   // The jail term: red, on top.
   var j0 = xOfT(JAILED.t), j1 = xOfT(FREED.t);
   cx.fillStyle = cur >= JAILED.i ? JAIL_COL : 'rgba(255,92,92,.3)'; cx.fillRect(j0, mid + 2, Math.max(2, j1 - j0), band);
-  cx.fillStyle = cur >= FIRST.i ? '#111' : WARN; cx.font = '600 10px sans-serif';
-  var hl = L('Told the FBI 1996, arrested 2019'); if(cx.measureText(hl).width < j0 - a - 8){ cx.fillText(hl, a + 4, mid + 2 + band / 2 + 3); }
+  cx.fillStyle = '#fff'; cx.strokeStyle = '#000'; cx.lineWidth = 3; cx.font = '600 10px sans-serif';
+  var hl = L('Told the FBI 1996, arrested 2019'); if(cx.measureText(hl).width < j0 - a - 8){ cx.strokeText(hl, a + 4, mid + 2 + band / 2 + 3); cx.fillText(hl, a + 4, mid + 2 + band / 2 + 3); }
+  cx.lineWidth = 1;
   // A mark per step above the band, stacked where they crowd; reports are triangles.
   var stack = {};
   E.forEach(function(e){
@@ -1105,7 +1237,7 @@ function drawChart(){
   var px = xOfT(ended ? T1 : nowT());
   cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, PAD_T); cx.lineTo(px, base); cx.stroke();
 }
-$('chartKey').innerHTML = '<span style="color:' + WARN + '">&#9650;</span> ' + L('report') + ' &nbsp;<span style="color:' + WARN + '">&#9632;</span> ' + L('FBI told, no federal charge') + ' &nbsp;<span style="color:' + JAIL_COL + '">&#9632;</span> ' + L('in jail, 2008–09');
+$('chartKey').innerHTML = '<span style="color:' + WARN + '">&#9650;</span> ' + L('report') + ' &nbsp;<span style="color:' + WARN + '">&#9632;</span> ' + L('FBI told, no federal charge') + ' &nbsp;<span style="color:' + JAIL_COL + '">&#9632;</span> ' + L('in jail, 2008–09') + ' &nbsp;<span style="color:' + FLY_HUE + '">&#9632;</span> ' + L('flights logged a year');
 // The step nearest a date: the last step on or before it.
 function stepOfT(t){ var i = 0; E.forEach(function(e){ if(e.t <= t){ i = e.i; } }); return i; }
 var dragging = false;
@@ -1131,6 +1263,7 @@ function legend(){
   var nLine = {}, nTier = {};
   D.flows.forEach(function(f){ nLine[f.line] = (nLine[f.line] || 0) + 1; nTier[f.tier] = (nTier[f.tier] || 0) + 1; });
   var h = '<label><input type="checkbox" data-layer="toll"' + (off.toll ? '' : ' checked') + '> <span class="mk" style="background:' + WARN + ';border-radius:50%"></span> ' + L('Days since the FBI was told, to the arrest') + '</label>'
+    + '<label><input type="checkbox" data-layer="logs"' + (off.logs ? '' : ' checked') + '> <span class="sw" style="background:' + FLY_HUE + '"></span> ' + L('Logged flights (wider = more flights)') + '<span class="n">' + num(LEGS.length) + '</span></label>'
     + '<label><input type="checkbox" data-layer="flows"' + (off.flows ? '' : ' checked') + '> ' + L('Lines') + '</label><div class="cats">'
     + '<div class="l">' + L('By evidence') + '</div>'
     + Object.keys(TIER).filter(function(t){ return nTier[t]; }).map(function(t){ return '<button type="button" data-cat="tier-' + t + '" aria-pressed="' + !off['tier-' + t] + '"><span class="sw" style="' + swatch(t, '#fff') + '"></span>' + TIER[t][0] + '<span class="n">' + (nTier[t] || 0) + '</span></button>'; }).join('')
@@ -1143,7 +1276,7 @@ function legend(){
     + '<label><input type="checkbox" data-layer="buildings"' + (off.buildings ? '' : ' checked') + '> ' + L('Buildings (Overture), close up') + '</label>';
   $('key').innerHTML = h;
 }
-$('key').addEventListener('change', function(ev){ var l = ev.target.dataset.layer; if(l){ off[l] = !ev.target.checked; refresh(); } });
+$('key').addEventListener('change', function(ev){ var l = ev.target.dataset.layer; if(l){ off[l] = !ev.target.checked; refresh(); if(l === 'logs'){ openLogs(E[cur]); drawLogs(1); } } });
 $('key').addEventListener('click', function(ev){
   var b = ev.target.closest('[data-cat]');
   if(!b){ return; }
@@ -1178,7 +1311,7 @@ function det(key, html){ if(key !== detKey){ detKey = key; $('detIn').innerHTML 
 var listKey = '';
 function placeList(){
   function nAt(k){ return stepsAt(k).length; }
-  var ks = Object.keys(P).filter(function(k){ return nAt(k); });
+  var ks = STORY.filter(function(k){ return nAt(k); });
   var key = ks.join() + cur + pinned;
   if(key === listKey){ return; }
   listKey = key;
@@ -1201,6 +1334,14 @@ $('placeList').addEventListener('mouseover', function(ev){
   if(b && !pinned){ detKey = ''; $('detIn').innerHTML = placeHtml(b.dataset.place); }
 });
 $('placeList').addEventListener('click', function(ev){ var b = ev.target.closest('[data-place]'); if(b){ pinPlace(b.dataset.place); } });
+// People: what is on the record about each, and their answer; a click opens the step.
+var GROUPS = [['convicted', L('Convicted or charged with the abuse')], ['fell', L('Lost a post or a title, or arrested, over ties to him')], ['known', L('Had ties to him; not charged')], ['decided', L('Decided the first case')], ['spoke', L('Spoke up')]];
+$('who').innerHTML = GROUPS.map(function(g){
+  return '<h3>' + g[1] + '</h3>' + D.people.filter(function(w){ return w.group === g[0]; }).map(function(w){
+    return '<button type="button" class="who" data-step="' + esc(w.step) + '"><b>' + esc(w.name) + '</b> <span class="lbl">' + esc(w.role) + '</span><br>' + esc(w.record) + '</button>';
+  }).join('');
+}).join('');
+$('who').addEventListener('click', function(ev){ var b = ev.target.closest('[data-step]'); if(b){ setPlaying(false); setFollow(true); go(byId[b.dataset.step].i); showTab('tabNow'); } });
 function backBtn(){ return '<p><button type="button" id="unpin">&#9654; ' + L('Back to story') + '</button></p>'; }
 function wireBack(){ $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); }; }
 // How close to look at a lone place: a building close, an island or the ranch wider, a town wider still.
@@ -1244,6 +1385,7 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
   var hit = scene.pick(m.endPosition), r = scene.canvas.getBoundingClientRect(), x = r.left + m.endPosition.x, y = r.top + m.endPosition.y;
   if(!pinned){ hotEvent = null; }
   if(!hit || !hit.id){ $('tip').hidden = true; return; }
+  if(hit.id.log){ tip(logTip(hit.id.log), x, y); return; }
   if(hit.id.flow != null){
     var fl = flows[hit.id.flow];
     if(!pinned){ hotEvent = fl.ev.i; det('f:' + fl.k + cur, function(){ return flowHtml(fl); }); }
@@ -1349,7 +1491,7 @@ function stepGlide(t){
 // --- Playback ----------------------------------------------------------------------------
 
 var speed = dock.speed($('play'));
-function setPlaying(on){ playing = on; if(!on){ stepU = Infinity; } $('play').innerHTML = on ? '&#10074;&#10074; ' + L('Pause') : '&#9654; ' + L(pinned ? 'Back to story' : 'Play'); }
+function setPlaying(on){ playing = on; if(!on){ stepU = Infinity; drawLogs(1); } $('play').innerHTML = on ? '&#10074;&#10074; ' + L('Pause') : '&#9654; ' + L(pinned ? 'Back to story' : 'Play'); }
 $('play').onclick = function(){
   if(!playing && s >= total - 0.01){ s = 0; cur = -1; }
   if(!playing && pinned){ unpin(); setFollow(true); }
@@ -1374,6 +1516,8 @@ function enter(i, animate){
     pulse(E[i].place);
   }
   refresh();
+  openLogs(E[i]);
+  drawLogs(animate && playing ? 0 : 1);
 }
 // Paused, a step whose ends bunch together is shown close up on its ends.
 function restView(e){ return e.finish && e.finish.close ? backView(e.finish.keys, e.place) : viewOf(e); }
@@ -1391,6 +1535,7 @@ scene.preRender.addEventListener(function(){
   var u = stepU = s - spans[i].s, e = E[i];
   // The counters tick: the timeline redraws a few times a second.
   if(t - chartAt > 200){ chartAt = t; drawChart(); }
+  if(e.legs){ drawLogs(Math.max(0, Math.min(1, (u - GLIDE_S) / FLY_S))); }
   // This step's lines draw after the camera's turn; a voyage draws slower.
   var dur = e.route ? ROUTE_DRAW_S : DRAW_S;
   var k = Math.max(0, Math.min(1, (u - GLIDE_S) / dur)), back = (e.stages ? e.stages.length : 1) * (GLIDE_S + dur);
@@ -1412,7 +1557,7 @@ scene.preRender.addEventListener(function(){
   if(e.split && follow && u >= back && !e.pulled){ e.pulled = true; glideTo(viewOf(e)); }
   if(e.spinAt != null && u >= e.spinAt && !spin && !e.spun && follow){ e.spun = true; startSpin(e); }
   // The end: every line, the globe around Beirut, the summary.
-  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; if(follow){ glideTo(VIEWS.world); } refresh(); }
+  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; clearLogs(); if(follow){ glideTo(VIEWS.world); } refresh(); }
 });
 
 // --- Held buttons and keys: one steady loop per frame ------------------------------------
@@ -1480,7 +1625,7 @@ $('me').onclick = function(){
   if(!navigator.geolocation){ say(L('Could not get your location.')); return; }
   navigator.geolocation.getCurrentPosition(function(p){
     var pos = C.Cartesian3.fromDegrees(p.coords.longitude, p.coords.latitude), near = null, best = Infinity;
-    Object.keys(P).forEach(function(k){ var d = C.Cartesian3.distance(pos, C.Cartesian3.fromDegrees(P[k].lon, P[k].lat)); if(d < best){ best = d; near = k; } });
+    STORY.forEach(function(k){ var d = C.Cartesian3.distance(pos, C.Cartesian3.fromDegrees(P[k].lon, P[k].lat)); if(d < best){ best = d; near = k; } });
     if(meEnt){ viewer.entities.remove(meEnt); }
     meEnt = viewer.entities.add({position:pos, point:{pixelSize:12, color:C.Color.fromCssColorString('#2f80ed'), outlineColor:C.Color.WHITE, outlineWidth:3, disableDepthTestDistance:Infinity}});
     setPlaying(false); setFollow(false);

@@ -27,15 +27,25 @@ def add_line(name, line):
 
 ok = run(lambda d: None)
 assert ok.returncode == 0, ok.stderr
-assert '38 events' in ok.stdout, ok.stdout
+assert '50 events' in ok.stdout, ok.stdout
 
 bad = run(add_line('flows.csv', 'npa,usaomia>atlantis,record,deal,"nowhere",'))
 assert bad.returncode != 0 and 'bad legs' in bad.stderr, bad.stderr
 
-nolink = run(add_line('events.csv', 'zz,2026-12-31,,files,doj,T,X,a source without a link,,'))
+nolink = run(add_line('events.csv', 'zz,2026-12-31,,files,doj,T,X,a source without a link,,,'))
 assert nolink.returncode != 0 and 'without a link' in nolink.stderr, nolink.stderr
 
-kind = run(add_line('events.csv', 'zz,2026-12-31,,rumor,doj,T,X,A|https://example.org,,'))
+kind = run(add_line('events.csv', 'zz,2026-12-31,,rumor,doj,T,X,A|https://example.org,,,'))
 assert kind.returncode != 0 and 'unknown kind' in kind.stderr, kind.stderr
+
+who = run(add_line('people.csv', 'guilty,A Name,Role,Record,npa'))
+assert who.returncode != 0 and 'unknown group' in who.stderr, who.stderr
+
+dates = run(add_line('events.csv', 'zz,2026-12-31,,files,doj,T,X,A|https://example.org,,,2020-01-02..2020-01-01'))
+assert dates.returncode != 0 and 'bad log dates' in dates.stderr, dates.stderr
+
+# No passenger reaches the repo: the flight table has these columns and nothing else.
+head = (ROOT / 'data' / 'flights.csv').read_text(encoding='utf-8').splitlines()[0]
+assert head == 'date,aircraft,flight,from,to,epstein', head
 
 print('build tests pass')

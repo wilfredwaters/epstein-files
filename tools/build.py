@@ -2,7 +2,7 @@
 
   python3 tools/build.py
 
-Reads places.csv, events.csv, flows.csv and overture.csv; checks that every reference resolves, every date
+Reads places.csv, events.csv, flows.csv, people.csv, flights.csv, airports.csv and overture.csv; checks that every reference resolves, every date
 parses and every source has a link; writes data.js. Exits with a message on the first problem, so a bad row
 never reaches the page.
 """
@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 
 KINDS = {'property', 'report', 'ruling', 'case', 'deal', 'custody', 'victims', 'office', 'press', 'probe', 'money',
-         'files', 'abroad'}
+         'files', 'abroad', 'people', 'travel'}
+PEOPLE = {'convicted', 'fell', 'known', 'decided', 'spoke'}
 PLACE_KINDS = {'property', 'state', 'court', 'jail', 'press', 'airport', 'bank', 'place', 'abroad'}
 TIERS = {'record', 'reported', 'unverified'}
 LINES = {'report', 'case', 'deal', 'custody', 'victims', 'oversight', 'money', 'abroad'}
@@ -87,6 +88,10 @@ def events(pl):
         bad = [k for k in e['also'] if k not in pl]
         if bad:
             fail(f'{where}: unknown also places {bad}')
+        if r['logs']:
+            e['logs'] = r['logs'].split('..')
+            if len(e['logs']) != 2 or not date.fromisoformat(e['logs'][0]) <= date.fromisoformat(e['logs'][1]):
+                fail(f"{where}: bad log dates {r['logs']}")
         out.append(e)
     ids = [e['id'] for e in out]
     if len(set(ids)) != len(ids):
@@ -111,6 +116,28 @@ def flows(pl, ev):
     return out
 
 
+def people(ev):
+    ids, out = {e['id'] for e in ev}, []
+    for r in rows('people.csv'):
+        if r['group'] not in PEOPLE or r['step'] not in ids:
+            fail(f"person {r['name']}: unknown group or step")
+        out.append(r)
+    return out
+
+
+def logs():
+    # Every logged flight: [date, from, to, Epstein listed (1 yes, 0 no, -1 no passenger list)]. No one else is named.
+    ap = {r['code']: [r['city'], float(r['lat']), float(r['lon'])] for r in rows('airports.csv')}
+    listed = {'yes': 1, 'no': 0, '': -1}
+    legs = []
+    for r in rows('flights.csv'):
+        date.fromisoformat(r['date'])
+        if set(r) != {'date', 'aircraft', 'flight', 'from', 'to', 'epstein'} or r['epstein'] not in listed:
+            fail(f'flights.csv: unexpected column or value in {r}')
+        legs.append([r['date'], r['from'], r['to'], listed[r['epstein']]])
+    return {'airports': ap, 'legs': legs}
+
+
 def footprints():
     # Overture footprints around the buildings the story stops at: outer rings, rounded; height where Overture has one.
     f = DATA / 'overture.csv'
@@ -131,10 +158,12 @@ def main():
     ev = events(pl)
     fl = flows(pl, ev)
     fp = footprints()
-    body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'buildings': fp},
+    lg = logs()
+    who = people(ev)
+    body = json.dumps({'places': pl, 'events': ev, 'flows': fl, 'people': who, 'logs': lg, 'buildings': fp},
                       ensure_ascii=False, separators=(',', ':'))
     (ROOT / 'data.js').write_text('// Built by tools/build.py from data/. Do not edit.\nwindow.DATA = ' + body + ';\n', encoding='utf-8')
-    print(f'{len(ev)} events, {len(fl)} flows, {len(fp)} footprints, {len(body)//1024} KB')
+    print(f'{len(ev)} events, {len(fl)} flows, {len(lg['legs'])} flights, {len(fp)} footprints, {len(body)//1024} KB')
 
 
 if __name__ == '__main__':
