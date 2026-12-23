@@ -68,3 +68,10 @@ python3 tools/flights.py flights.json airports.csv   # data/flights.csv, data/ai
 python3 tools/build.py                   # data.js, with checks on places, dates, kinds, tiers and links
 python3 tests/test_build.py              # the build refuses bad rows
 ```
+
+## Tom McMillen (December 23, 2026)
+
+- Flights 278 (DCA–FTY) and 279 (FTY–PBI), January 29, 1993, N908JE, read by eye from trial exhibit 662-RR, page 17 (archive.org page n16): remarks "Jeffrey, Tommy Quinn, Tom McMillan (Congressman), J.L. ..." (the last name is hard to read and not used). Hours 1.6 and 1.2. Missing from the valinux transcription; added to `flights_added.csv` and `scans.csv`.
+- FTY (Fulton County Airport-Brown Field) added by hand to `airports.csv` from Nominatim (OSM way 1008838834); a rerun of tools/flights.py would drop it.
+- Portrait: Wikimedia Commons, Charles_Thomas_McMillen.jpg, U.S. House of Representatives, public domain.
+- His answer and the 2010s email: Pablo Torre's reporting only (episode of Dec 2, 2025; HoopsHype). The email is not seen for this map.
